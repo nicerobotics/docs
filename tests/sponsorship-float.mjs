@@ -9,6 +9,8 @@ const base = process.env.NICE_TEST_URL ?? 'http://127.0.0.1:4321';
 const out = process.env.NICE_SCREENSHOTS ?? join(tmpdir(), 'nice-sponsorship-float');
 mkdirSync(out, { recursive: true });
 const campaign = JSON.parse(readFileSync('src/content/docs/_data/sponsorship.json', 'utf8'));
+const expectedDeadline = '2026-12-31';
+const expectedDeadlineDisplay = '2026.12.31';
 const pages = Object.keys(JSON.parse(readFileSync('src/i18n/translation-status.json', 'utf8')));
 const locales = [['zh-CN', ''], ['zh-Hant', '/zh-hant'], ['en', '/en']];
 for (const [, prefix] of locales) for (const id of pages) {
@@ -21,7 +23,7 @@ for (const [, prefix] of locales) for (const id of pages) {
   assert.equal((html.match(/data-sponsorship-float/g) ?? []).length, 1, path);
   assert.ok(html.includes(`href="${prefix}${campaign.path}"`), path);
   assert.ok(html.includes(campaign.logo), path);
-  assert.ok(html.includes('datetime="2026-11-30"') && html.includes('2026.11.30'), path);
+  assert.ok(html.includes(`datetime="${expectedDeadline}"`) && html.includes(expectedDeadlineDisplay), path);
   assert.ok(!html.includes('data-campaign-banner') && !html.includes('data-campaign-motion'), path);
 }
 const source = await sharp('public/assets/docs/team-nice/frc-2027/nice-gift.png').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -31,7 +33,7 @@ for (let i = 0; i < logo.data.length; i += 4) {
   assert.deepEqual([...logo.data.subarray(i, i + 3)], [255, 255, 255], 'Logo must be white');
   assert.equal(logo.data[i + 3], source.data[i + 3], 'Logo shape and transparency must be preserved');
 }
-console.log('All 51 pages audited: 48 floating entries and 3 application exclusions; white logo retains original transparency.');
+console.log(`All ${pages.length * locales.length} pages audited; date and localized links verified, application pages excluded, white logo retains original transparency.`);
 
 const paths = ['/', '/transmission/gear/', '/hardware/tube-plugs/', '/structure/tube/', '/wheels/silicone-wheel/', '/team-nice/frc-2027/'];
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -79,8 +81,8 @@ try {
       assert.ok(await widget.evaluate((el) => el.scrollHeight === el.clientHeight && el.scrollWidth === el.clientWidth), 'Widget has internal scrolling');
       assert.equal(await widget.locator('a').getAttribute('href'), prefix + campaign.path);
       assert.equal(await widget.locator('.sponsorship-title').innerText(), campaign.locales[locale].title);
-      assert.equal(await widget.locator('.sponsorship-deadline').innerText(), campaign.locales[locale].deadlineLabel + '2026.11.30');
-      assert.equal(await widget.locator('time').getAttribute('datetime'), '2026-11-30');
+      assert.equal(await widget.locator('.sponsorship-deadline').innerText(), campaign.locales[locale].deadlineLabel + expectedDeadlineDisplay);
+      assert.equal(await widget.locator('time').getAttribute('datetime'), expectedDeadline);
       assert.ok(await widget.locator('.sponsorship-deadline').evaluate(el => el.scrollWidth <= el.clientWidth), 'Deadline line overflows');
       assert.equal(await widget.locator('button').count(), 0, 'Unwanted pause button');
       assert.ok(await widget.locator('img').evaluate((img) => img.complete && img.naturalWidth === 456));

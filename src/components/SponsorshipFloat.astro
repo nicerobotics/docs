@@ -3,6 +3,7 @@ import campaign from '../content/docs/_data/sponsorship.json';
 import { localizedPath, splitPath } from '../i18n/locales';
 const { locale } = splitPath(Astro.url.pathname);
 const text = campaign.locales[locale];
+const deadlineDisplay = campaign.deadline.replaceAll('-', '.');
 ---
 
 <aside class="sponsorship-float fixed overflow-clip rounded-xl" data-sponsorship-float aria-label={text.title} data-pagefind-ignore>
@@ -19,7 +20,7 @@ const text = campaign.locales[locale];
       <img class="sponsorship-logo" src={campaign.logo} alt="" width="456" height="400" loading="eager" decoding="async" />
       <span class="sponsorship-copy block min-w-0 w-full text-center">
         <span class="sponsorship-title block font-bold">{text.title}</span>
-        <span class="sponsorship-deadline block">{text.deadlineLabel}<time datetime={campaign.deadline}>{campaign.deadlineDisplay}</time></span>
+        <span class="sponsorship-deadline block">{text.deadlineLabel}<time datetime={campaign.deadline}>{deadlineDisplay}</time></span>
         <span class="sponsorship-cta mt-3 inline-flex items-center justify-center gap-2 font-semibold">
           {text.label}
           <svg class="shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" /></svg>

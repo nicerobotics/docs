@@ -1,5 +1,15 @@
 # Handoff
 
+更新时间：2026-11-29 08:45:01 -05:00
+
+## 三语截止日期延至 2026.12.31；Cloudflare 新帐号已核对
+
+- 已将本地 `main` 快进到迁移后的 `origin/main`（`3d914d9`）。将浮窗显示日期改为 `2026.12.31`，三语共用 ISO 日期 `2026-12-31`，显示格式由该值生成。未设置服务器 `APPLICATION_DEADLINE`，未改问卷、D1 数据或路由。
+- 内容与三语检查、7 项地区/语言测试、16 项申请/SQLite 测试、类型检查、58 页构建、108 组浮窗交互、57 页静态审计及三语浏览器回归均通过。现有 Worker 配置通过 `wrangler deploy --dry-run`。
+- 用户已授权。独立 Wrangler 配置 `XDG_CONFIG_HOME=/Users/m/Library/Preferences/nice-docs-cloudflare` 的帐号 ID 与仓库生产配置一致，原全局登录未覆盖。已只读验证生产 Worker `ni-docs`、活跃 zone `nicerobotics.hk` 内的 `docs.nicerobotics.hk/*` 路由，以及现有部署的 D1 绑定确实指向 `ni-docs-hk`。上一生产版本 ID 为 `bf9fc450-4016-4b0f-9177-004acbdafa5b`。按既有推送 `main` → GitHub Actions → Cloudflare 流程发布，不轮换 CI 凭证，不更改现有路由和绑定。
+
+---
+
 更新时间：2026-11-20 17:16:55 +08:00
 
 ## 路由改到域名自己的 Cloudflare zone（`nicerobotics.hk`）
