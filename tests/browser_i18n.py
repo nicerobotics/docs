@@ -7,7 +7,7 @@ import time
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 BASE = os.environ.get('NICE_TEST_URL', 'http://127.0.0.1:4321').rstrip('/')
 OUT = Path(os.environ.get('NICE_SCREENSHOTS', str(Path(tempfile.gettempdir()) / 'nice-i18n-screenshots')))
@@ -49,6 +49,113 @@ for page_id, status in STATUS.items():
                     target_ids = {x.get('id') for _, x in Tags(target.read_text()).tags}
                     assert unquote(parsed.fragment) in target_ids, (path, href, 'broken section link')
 print(f'Static audit: all {len(STATUS) * len(PREFIX)} pages, resources, internal links, anchors, canonical and hreflang passed.', flush=True)
+
+def check_pending_gear_photo(page):
+    panel = page.locator('variant-preview').nth(1)
+    photo = panel.locator('img')
+    caption = panel.locator('figcaption')
+    track = panel.get_by_role('listbox')
+    track.scroll_into_view_if_needed()
+    expect(caption).to_have_text('NICE-02-01-003')
+    expect(photo).to_have_js_property('naturalWidth', 720)
+    photo.evaluate('(image) => image.decode()')
+    original = photo.element_handle()
+    original_src = photo.get_attribute('src')
+    delayed_path = '/assets/docs/transmission/gear/20dp-26t-aluminum-solid-web-hex.webp'
+    pending = []
+    page.route('**' + delayed_path, lambda route: pending.append(route))
+    try:
+        with page.expect_request(lambda req: req.url.endswith(delayed_path)):
+            track.press('ArrowDown')
+        expect(track.get_by_role('option', selected=True)).to_have_text('26T')
+        expect(caption).to_have_text('NICE-02-01-003')
+        assert original.evaluate('im => im.isConnected')
+        expect(photo).to_have_attribute('src', original_src)
+        expect(photo).to_be_visible()
+        expect(photo).to_have_css('opacity', '1')
+
+        track.press('ArrowDown')
+        expect(caption).to_have_text('NICE-02-01-005')
+        pending.pop().fulfill(content_type='image/webp', body=(Path('public') / delayed_path.lstrip('/')).read_bytes())
+        page.wait_for_function("path => performance.getEntriesByType('resource').some(r => r.name.endsWith(path) && r.responseEnd > 0)", arg=delayed_path)
+        page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+        expect(caption).to_have_text('NICE-02-01-005')
+        expect(photo).to_have_attribute('alt', re.compile(r'28T$'))
+    finally:
+        page.unroute('**' + delayed_path)
+    track.press('ArrowUp')
+    track.press('ArrowUp')
+    expect(caption).to_have_text('NICE-02-01-003')
+
+def check_gear_previews(page):
+    panels = page.locator('variant-preview')
+    assert panels.count() == 3
+    for panel, expected, initial in zip(panels.all(), [[12, 16, 18], range(20, 40, 2), range(40, 74, 2)], [16, 24, 52]):
+        track = panel.get_by_role('listbox')
+        options = track.get_by_role('option')
+        assert options.all_text_contents() == [f'{n}T' for n in expected]
+        assert track.get_by_role('option', selected=True).inner_text() == f'{initial}T'
+        accessible_label = track.get_attribute('aria-label')
+        assert accessible_label and accessible_label not in panel.locator('.control').inner_text()
+        table = panel.locator('xpath=following::table[1]')
+        headers = table.get_by_role('columnheader').all_inner_texts()
+        teeth_column = next(i for i, name in enumerate(headers) if name in ('齿数', '齒數', 'Tooth count'))
+        sku_column = headers.index('SKU')
+        rows = table.locator('tbody tr').all()
+        assert len(rows) == len(expected)
+        track.press('Home')
+        for i, (teeth, row) in enumerate(zip(expected, rows)):
+            if i:
+                track.press('ArrowDown')
+            option = track.get_by_role('option', selected=True)
+            assert option.inner_text() == f'{teeth}T'
+            assert row.locator('td').nth(teeth_column).inner_text().lower() == f'{teeth}t'
+            picture = panel.locator('img')
+            expect(picture).to_have_attribute('alt', re.compile(rf' · {teeth}T$'))
+            sku = row.locator('td').nth(sku_column).inner_text()
+            expect(panel.locator('figcaption')).to_have_text(sku)
+            if not sku:
+                expect(panel.locator('figcaption')).to_be_hidden()
+            assert f'/20dp-{teeth}t-' in picture.get_attribute('src')
+            assert picture.get_attribute('src') == option.get_attribute('data-image')
+            picture.evaluate('(im) => im.decode()')
+        assert panel.locator('[data-step="1"]').is_disabled()
+        panel.locator('[data-step="-1"]').click()
+        assert track.get_by_role('option', selected=True).inner_text() == f'{expected[-2]}T'
+        track.evaluate('(el) => { el.scrollTop = 0; }')
+        page.wait_for_function('(el) => el.querySelector("[role=option]").getAttribute("aria-selected") === "true"', arg=track.element_handle())
+        assert panel.locator('[data-step="-1"]').is_disabled()
+
+def check_pulley_previews(page):
+    panels = page.locator('variant-preview').all()
+    assert len(panels) == 2
+    for panel, bore, teeth in zip(panels, ('splinexs', 'hex'), [(12, 15, 18), (18, 24, 36)]):
+        heading = panel.locator('xpath=preceding::h2[1]')
+        assert heading.inner_text() == panel.get_attribute('data-title')
+        assert (bore == 'splinexs') == ('SplineXS' in heading.inner_text())
+        table = panel.locator('xpath=following::table[1]')
+        assert table.locator('xpath=preceding::h2[1]').get_attribute('id') == heading.get_attribute('id')
+        track = panel.get_by_role('listbox')
+        labels = [f'{n}T' for n in teeth]
+        assert track.get_by_role('option').all_text_contents() == labels
+        assert table.get_by_role('link').all_inner_texts() == labels
+        for i, n in enumerate(teeth):
+            if i:
+                track.press('ArrowDown')
+            image = panel.locator('img')
+            expected_src = f'/assets/docs/transmission/timing-pulley/5m-{n}t-{bore}.webp'
+            expect(image).to_have_attribute('src', expected_src)
+            expect(table.get_by_role('link', name=f'{n}T', exact=True)).to_have_attribute('href', expected_src)
+            sku = table.locator('tbody tr').nth(i).get_by_role('cell').first.inner_text()
+            expect(panel.locator('figcaption')).to_have_text(sku)
+            image.scroll_into_view_if_needed()
+            page.wait_for_function('im => im.complete && im.naturalWidth > 0', arg=image.element_handle())
+            image.evaluate('(im) => im.decode()')
+            expect(image).to_have_css('object-fit', 'contain')
+            frame = panel.locator('.frame').bounding_box()
+            photo = image.bounding_box()
+            # The source images have different aspect ratios. Each image box must fit its frame.
+            assert all(abs(photo[key] - frame[key]) <= 1 for key in ('x', 'y', 'width', 'height')), (expected_src, photo, frame)
 
 def check_roller_configurator(page):
     panel = page.locator('product-configurator')
@@ -95,7 +202,7 @@ with sync_playwright() as p:
     page_errors = []
     def context(languages=None, saved=None, blocked=False, **kwargs):
         ctx = browser.new_context(**kwargs)
-        ctx.on('page', lambda page: page.on('pageerror', lambda err: page_errors.append(str(err))))
+        ctx.on('page', lambda page: page.on('pageerror', lambda err: page_errors.append(f'{page.url}: {err}')))
         if languages:
             ctx.add_init_script('Object.defineProperty(navigator, "languages", {get: () => ' + json.dumps(languages) + '});')
         if blocked:
@@ -177,7 +284,7 @@ with sync_playwright() as p:
     page.locator('[data-language-select]').focus();page.keyboard.press('Home');page.keyboard.press('Enter')
     ctx.close()
 
-    paths=['/', '/transmission/gear/', '/hardware/tube-plugs/', '/structure/tube/', '/wheels/silicone-wheel/', '/wheels/roller-system/']
+    paths=['/', '/transmission/gear/', '/transmission/timing-pulley/', '/hardware/tube-plugs/', '/structure/tube/', '/wheels/silicone-wheel/', '/wheels/roller-system/']
     for lang, prefix in PREFIX.items():
         for width, height in [(1440,900),(390,844),(320,568)]:
             mobile = width < 800
@@ -221,6 +328,11 @@ with sync_playwright() as p:
                         for href in page.locator('#starlight__sidebar a').evaluate_all('(els)=>els.map(a=>a.getAttribute("href"))'):
                             assert href.startswith(prefix+'/'+path.strip('/').split('/')[0]+'/'), (lang,path,href)
                         page.locator('starlight-menu-button button').click()
+                    if path=='/transmission/gear/' and width==390 and theme=='light':
+                        check_pending_gear_photo(page)
+                        check_gear_previews(page)
+                    if path=='/transmission/timing-pulley/' and width==390 and theme=='light':
+                        check_pulley_previews(page)
                     if path=='/wheels/roller-system/' and width==1440 and theme=='light':
                         check_roller_configurator(page)
                     if path=='/wheels/roller-system/' and width==390:
@@ -238,7 +350,7 @@ with sync_playwright() as p:
             assert urlparse(href).path.startswith(prefix+'/')
             if lang=='zh-CN': assert not urlparse(href).path.startswith(('/en/','/zh-hant/'))
         ctx.close()
-        print(f'{lang}: desktop/mobile × light/dark × six pages, menus and search passed.', flush=True)
+        print(f'{lang}: desktop/mobile × light/dark × {len(paths)} pages, menus and search passed.', flush=True)
 
     assert not page_errors, page_errors
     browser.close()

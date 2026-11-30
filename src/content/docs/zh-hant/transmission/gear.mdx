@@ -7,7 +7,8 @@ sidebar:
 ---
 
 
-import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
+import { BuyButton, DocImage, MathBlock, ProductTable, VariantPreview } from '~/components/mdx';
+import { pocketedGears, solidGears, steelGears } from '~/content/docs/_data/gear-variants';
 
 <DocImage src="/assets/docs/transmission/parameter.png" alt="齒輪尺寸與參數示意" width={375} />
 
@@ -236,10 +237,11 @@ import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
 
 ## 20DP 鋼製齒輪
 
-<DocImage src="/assets/docs/transmission/gear/20dp-16t-steel-hex.webp" alt="20DP 16T 鋼製齒輪，1/2″ 六角孔" width={375} />
+<VariantPreview title="20DP 鋼製齒輪" label="齒數" initial="16T" options={steelGears} />
 
 <ProductTable
   columns={[
+    { key: "sku", label: "SKU" },
     { key: "bore", label: "軸孔" },
     { key: "pitch", label: "徑節" },
     { key: "teeth", label: "齒數" },
@@ -268,7 +270,7 @@ import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
 
 ### 實心腹板齒輪
 
-<DocImage src="/assets/docs/transmission/gear/20dp-24t-aluminum-solid-web-hex.webp" alt="20DP 24T 實心腹板鋁合金齒輪，1/2″ 六角孔" width={375} />
+<VariantPreview title="20DP 實心腹板鋁合金齒輪" label="齒數" initial="24T" options={solidGears} />
 
 * ½″ 六角孔，相容標準 ½" 六角軸與圓角六角軸
 * 7075-T6 鋁合金，黑色硬質陽極處理
@@ -472,7 +474,7 @@ import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
 
 ### 減重凹槽齒輪
 
-<DocImage src="/assets/docs/transmission/gear/20dp-52t-aluminum-pocketed-hex.webp" alt="20DP 52T 減重凹槽鋁合金齒輪，1/2″ 六角孔" width={375} />
+<VariantPreview title="20DP 減重凹槽鋁合金齒輪" label="齒數" initial="52T" options={pocketedGears} />
 
 40 齒以上的大齒輪另有減重凹槽版本，可在維持強度的同時減輕重量。
 

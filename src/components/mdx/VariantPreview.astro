@@ -1,0 +1,158 @@
+---
+import { ChevronUp, ChevronDown } from '@lucide/astro';
+import { splitPath } from '../../i18n/locales';
+
+interface Option {
+  label: string;
+  image: string;
+  sku?: string;
+}
+interface Props {
+  title: string;
+  label: string;
+  options: Option[];
+  initial: string;
+}
+const { title, label, options, initial } = Astro.props;
+const active = options.findIndex(option => option.label === initial);
+if (active < 0) throw new Error(`Unknown initial option: ${initial}`);
+const first = options[active];
+const id = 'variant-' + crypto.randomUUID();
+const copy = {
+  'zh-CN': ['上一个规格', '下一个规格', '正在加载配图', '配图暂时无法加载'],
+  'zh-Hant': ['上一個規格', '下一個規格', '正在載入圖片', '圖片暫時無法載入'],
+  en: ['Previous size', 'Next size', 'Loading preview', 'Preview unavailable'],
+}[splitPath(Astro.url.pathname).locale];
+---
+<variant-preview class="not-content" data-initial={active} data-title={title} data-loading={copy[2]} data-error={copy[3]}>
+  <figure>
+    <div class="frame">
+      <img src={first.image} width="720" height="560" alt={`${title} · ${first.label}`} loading="lazy" decoding="async" draggable="false" />
+    </div>
+    <figcaption>{first.sku}</figcaption>
+  </figure>
+  <div class="control" hidden>
+    <button type="button" data-step="-1" aria-label={copy[0]}><ChevronUp size={18}/></button>
+    <div class="drum">
+      <div class="track" role="listbox" tabindex="0" aria-label={label} aria-activedescendant={`${id}-${active}`}>
+        {options.map((option, index) => <div role="option" id={`${id}-${index}`} aria-selected={index === active}
+          data-image={option.image} data-sku={option.sku}>{option.label}</div>)}
+      </div>
+    </div>
+    <button type="button" data-step="1" aria-label={copy[1]}><ChevronDown size={18}/></button>
+    <span class="message" role="status"></span>
+  </div>
+  <noscript><details><summary>{label}</summary><ul>{options.map(o => <li><a href={o.image}>{o.label} {o.sku}</a></li>)}</ul></details></noscript>
+</variant-preview>
+
+<script>
+  class VariantPreview extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = 'true';
+      const track = this.querySelector<HTMLElement>('.track')!;
+      const options = Array.from(track.querySelectorAll<HTMLElement>('[role=option]'));
+      let image = this.querySelector('img')!;
+      const message = this.querySelector<HTMLElement>('.message')!;
+      const caption = this.querySelector('figcaption')!;
+      const controls = this.querySelector<HTMLElement>('.control')!;
+      const [previous, next] = this.querySelectorAll<HTMLButtonElement>('button');
+      const showMessage = (text: string) => { message.textContent = text; };
+      let displayed = Number(this.dataset.initial);
+      let selected = displayed;
+      let scrollTimer: number;
+      let request = 0;
+      let loadingTimer: number;
+
+      function updateControls() {
+        previous.disabled = selected === 0;
+        next.disabled = selected === options.length - 1;
+      }
+      function select(index: number) {
+        options[selected].setAttribute('aria-selected', 'false');
+        selected = index;
+        const option = options[index];
+        option.setAttribute('aria-selected', 'true');
+        track.setAttribute('aria-activedescendant', option.id);
+        track.scrollTop = index * option.offsetHeight;
+        updateControls();
+      }
+      const choose = async (index: number) => {
+        window.clearTimeout(scrollTimer);
+        const option = options[index];
+        if (!option || index === selected) return;
+        select(index);
+        const currentRequest = ++request;
+        window.clearTimeout(loadingTimer);
+        showMessage('');
+        if (index === displayed) return;
+
+        // Decode off-screen so the current photograph and its caption stay together until the swap.
+        const incoming = image.cloneNode(false) as HTMLImageElement;
+        incoming.alt = this.dataset.title + ' · ' + option.textContent;
+        incoming.loading = 'eager';
+        incoming.src = option.dataset.image!;
+        loadingTimer = window.setTimeout(() => showMessage(this.dataset.loading!), 450);
+        try {
+          await incoming.decode();
+        } catch {
+          if (currentRequest !== request) return;
+          window.clearTimeout(loadingTimer);
+          select(displayed);
+          showMessage(this.dataset.error!);
+          return;
+        }
+        if (currentRequest !== request) return;
+        window.clearTimeout(loadingTimer);
+        image.replaceWith(incoming);
+        image = incoming;
+        displayed = index;
+        caption.textContent = option.dataset.sku || '';
+        showMessage('');
+      };
+
+      controls.hidden = false;
+      track.scrollTop = selected * options[0].offsetHeight;
+      updateControls();
+      previous.onclick = () => choose(selected - 1);
+      next.onclick = () => choose(selected + 1);
+      track.addEventListener('click', event => {
+        const option = (event.target as HTMLElement).closest<HTMLElement>('[role=option]');
+        if (option) choose(options.indexOf(option));
+      });
+      track.addEventListener('scroll', () => {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => choose(Math.round(track.scrollTop / options[0].offsetHeight)), 75);
+      }, { passive: true });
+      track.addEventListener('keydown', event => {
+        const keys: Record<string, number> = { ArrowUp: selected - 1, ArrowDown: selected + 1, Home: 0, End: options.length - 1 };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        choose(keys[event.key]);
+      });
+    }
+  }
+  if (!customElements.get('variant-preview')) customElements.define('variant-preview', VariantPreview);
+</script>
+
+<style>
+  variant-preview { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(.4rem, 3%, 1.6rem); max-width: 34rem; margin: 1.4rem auto; }
+  figure { min-width: 0; margin: 0; text-align: center; }
+  .frame { position: relative; width: 100%; aspect-ratio: 9 / 7; overflow: hidden; background: #fff; border-radius: .5rem; }
+  .frame img { position: absolute; inset: 0; width: 100%; max-width: 100%; height: 100%; object-fit: contain; }
+  .message { position: absolute; inset: 100% 0 auto; color: var(--sl-color-gray-2); line-height: 1.2; font-size: .75rem; }
+  figcaption { padding: .45rem .1rem 0; color: var(--sl-color-gray-2); font-size: .8rem; font-variant-numeric: tabular-nums; }
+  figcaption:empty { display: none; }
+  .control { position: relative; width: clamp(4.4rem, 10vw, 5.7rem); text-align: center; }
+  .control[hidden] { display: none; }
+  button { display: grid; place-items: center; width: 100%; min-height: 2rem; background: transparent; color: var(--sl-color-text); border: 0; cursor: pointer; }
+  button:disabled { opacity: .3; cursor: default; }
+  .drum { position: relative; --row: 2.5rem; }
+  .drum::before { content: ''; position: absolute; pointer-events: none; inset: var(--row) 0; border-radius: .4rem; background: var(--sl-color-accent-low); }
+  .track { position: relative; height: calc(3 * var(--row)); overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scrollbar-width: none; border-radius: .4rem; color: var(--sl-color-gray-2); }
+  .track::-webkit-scrollbar { display: none; }
+  .track::before, .track::after { display: block; height: var(--row); content: ''; }
+  [role=option] { height: var(--row); display: grid; place-items: center; scroll-snap-align: center; font-variant-numeric: tabular-nums; cursor: pointer; }
+  [aria-selected=true] { font-weight: 700; color: var(--sl-color-text-accent); }
+  :is(button, .track):focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+</style>

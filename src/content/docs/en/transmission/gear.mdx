@@ -7,7 +7,8 @@ sidebar:
 ---
 
 
-import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
+import { BuyButton, DocImage, MathBlock, ProductTable, VariantPreview } from '~/components/mdx';
+import { pocketedGears, solidGears, steelGears } from '~/content/docs/_data/gear-variants';
 
 <DocImage src="/assets/docs/transmission/parameter.png" alt="Gear dimensions and terminology" width={375} />
 
@@ -236,10 +237,11 @@ Both gear pairs above have the same center distance (50.8mm), but different rati
 
 ## 20 DP Steel Gears
 
-<DocImage src="/assets/docs/transmission/gear/20dp-16t-steel-hex.webp" alt="16-tooth steel gear with 20 DP teeth and a 1/2 in. hex bore" width={375} />
+<VariantPreview title="20 DP steel gear" label="Teeth" initial="16T" options={steelGears} />
 
 <ProductTable
   columns={[
+    { key: "sku", label: "SKU" },
     { key: "bore", label: "Bore" },
     { key: "pitch", label: "Diametral pitch" },
     { key: "teeth", label: "Tooth count" },
@@ -268,7 +270,7 @@ This makes it easy to change gear combinations to tune performance. Keep the tot
 
 ### Solid-Web Gears
 
-<DocImage src="/assets/docs/transmission/gear/20dp-24t-aluminum-solid-web-hex.webp" alt="24-tooth, 20 DP solid-web aluminum gear with a 1/2 in. hex bore" width={375} />
+<VariantPreview title="20 DP solid-web aluminum gear" label="Teeth" initial="24T" options={solidGears} />
 
 * ½″ hex bore, compatible with standard ½" hex and rounded-hex shafts
 * 7075-T6 aluminum alloy with black hard anodizing
@@ -472,7 +474,7 @@ This makes it easy to change gear combinations to tune performance. Keep the tot
 
 ### Pocketed Gears
 
-<DocImage src="/assets/docs/transmission/gear/20dp-52t-aluminum-pocketed-hex.webp" alt="52-tooth, 20 DP pocketed aluminum gear with a 1/2 in. hex bore" width={375} />
+<VariantPreview title="20 DP pocketed aluminum gear" label="Teeth" initial="52T" options={pocketedGears} />
 
 Pocketed versions are available for larger gears with 40 teeth and above, reducing weight while retaining strength.
 
