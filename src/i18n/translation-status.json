@@ -246,10 +246,10 @@
     }
   },
   "transmission/gear": {
-    "sourceHash": "dd1ae5aa380911ce74532b660a026a8edee569c32a136d40d72f6619ac536051",
+    "sourceHash": "09a187fbc3d4bc525f69cfa7895ffb92becac5692327deef3a748a1237ec7d1e",
     "translationHashes": {
-      "zh-Hant": "e71b839353a2970ec98f26eecce6b1718ec359c3ba1c03e549c5b498fc1d5000",
-      "en": "5e0380dd9b738149597465859c5ee8ed4a99aa5ee0303206220c1f92ed36ce88"
+      "zh-Hant": "755a63e4fb504da6117755fb5aa5d96454ee6e61c613c01a912f923e964ca326",
+      "en": "2f96e1b3846fa54e6ad31342f7fe8efb6cd3b07c0c44439eb597ce47f42f3d39"
     },
     "anchors": {
       "zh-CN": [
@@ -504,32 +504,32 @@
     }
   },
   "transmission/timing-pulley": {
-    "sourceHash": "b617ac4bf65714fbaa0b26778c44733f9be83ce7af18121435771dac82ef8c8d",
+    "sourceHash": "6f17b004f06060476aa4fd051653157e8a236d2f09885d354685536cf14a9276",
     "translationHashes": {
-      "zh-Hant": "845a0c4e5586cbeeb8de1ed8ae7a2a86fb777bc165b2e965bef6a579ab1d1318",
-      "en": "c98d779a74d5fdbdd685f38ef0313b57099ffe156f5ef14fc90feeeaedd1036a"
+      "zh-Hant": "6f4bff52fdcc079d5b008d8a09011e114dbccb676e488ef3d7ba0800c605dcb6",
+      "en": "b3ae501b6f3102164a374d929df56eebd94bde586f478476161030d0856af9c8"
     },
     "anchors": {
       "zh-CN": [
         "同步带轮参数",
         "传动比和转向",
         "中心距与带长",
-        "nice-htd-5m-金属同步带轮",
-        "规格"
+        "nice-htd-5m-金属同步带轮splinexs-花键孔",
+        "nice-htd-5m-金属同步带轮12-英寸六角孔"
       ],
       "zh-Hant": [
         "時規皮帶輪參數",
         "傳動比與轉向",
         "中心距與帶長",
-        "nice-htd-5m-金屬時規皮帶輪",
-        "規格"
+        "nice-htd-5m-金屬時規皮帶輪splinexs-花鍵孔",
+        "nice-htd-5m-金屬時規皮帶輪12-英吋六角孔"
       ],
       "en": [
         "timing-pulley-terminology",
         "speed-ratio-and-rotation-direction",
         "center-distance-and-belt-length",
-        "nice-htd-5m-metal-timing-pulleys",
-        "specifications"
+        "nice-htd-5m-metal-timing-pulleys-splinexs-bore",
+        "nice-htd-5m-metal-timing-pulleys-12-in-hex-bore"
       ]
     }
   }

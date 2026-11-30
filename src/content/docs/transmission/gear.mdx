@@ -7,7 +7,8 @@ sidebar:
 ---
 
 
-import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
+import { BuyButton, DocImage, MathBlock, ProductTable, VariantPreview } from '~/components/mdx';
+import { pocketedGears, solidGears, steelGears } from '~/content/docs/_data/gear-variants';
 
 <DocImage src="/assets/docs/transmission/parameter.png" alt="齿轮 1" width={375} />
 
@@ -234,10 +235,11 @@ import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
 
 ## 20DP 钢制齿轮
 
-<DocImage src="/assets/docs/transmission/gear/20dp-16t-steel-hex.webp" alt="20DP 16T 钢制齿轮，1/2″ 六角孔" width={375} />
+<VariantPreview title="20DP 钢制齿轮" label="齿数" initial="16T" options={steelGears} />
 
 <ProductTable
   columns={[
+    { key: "sku", label: "SKU" },
     { key: "bore", label: "轴孔" },
     { key: "pitch", label: "径节" },
     { key: "teeth", label: "齿数" },
@@ -266,7 +268,7 @@ import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
 
 ### 非镂空齿轮
 
-<DocImage src="/assets/docs/transmission/gear/20dp-24t-aluminum-solid-web-hex.webp" alt="20DP 24T 非镂空铝制齿轮，1/2″ 六角孔" width={375} />
+<VariantPreview title="20DP 非镂空铝制齿轮" label="齿数" initial="24T" options={solidGears} />
 
 * ½″ 六角孔，兼容标准½"六角轴及圆六角轴
 * 7075-T6 铝合金材质，黑色硬质阳极氧化处理
@@ -470,7 +472,7 @@ import { BuyButton, DocImage, MathBlock, ProductTable } from '~/components/mdx';
 
 ### 镂空齿轮
 
-<DocImage src="/assets/docs/transmission/gear/20dp-52t-aluminum-pocketed-hex.webp" alt="20DP 52T 镂空铝制齿轮，1/2″ 六角孔" width={375} />
+<VariantPreview title="20DP 镂空铝制齿轮" label="齿数" initial="52T" options={pocketedGears} />
 
 对于40齿以上的大齿轮，我们提供镂空减重版本，在保证强度的同时减轻重量。
 

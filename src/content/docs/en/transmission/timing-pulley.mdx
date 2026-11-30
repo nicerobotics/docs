@@ -6,7 +6,8 @@ sidebar:
   order: 30
 ---
 
-import { DocImage, MathBlock, ProductTable } from '~/components/mdx';
+import { DocImage, MathBlock, ProductTable, VariantPreview } from '~/components/mdx';
+import { hexPulleys, splineXSPulleys } from '~/content/docs/_data/timing-pulley-variants';
 
 A timing belt transmits power from one shaft to another by meshing with the teeth on both pulleys. As long as the belt stays in mesh, the pulley tooth counts set the speed ratio.
 
@@ -38,6 +39,8 @@ On an FRC robot, a timing belt can drive a roller from a motor mounted beside it
   ]}
 />
 
+NICE HTD 5M metal timing pulleys have a **12 mm face width** and a **16 mm overall width**. Flanges on both sides limit sideways belt movement. Match the bore to your shaft, then choose the tooth count for your speed ratio and available space. The 18T pulley comes in both bore styles. Check the belt’s HTD 5M profile, pitch, and width.
+
 ## Speed Ratio and Rotation Direction
 
 Calculate the speed ratio as **output speed ÷ input speed = drive pulley teeth ÷ driven pulley teeth**.
@@ -62,17 +65,32 @@ Use the [ReCalc Belt Calculator](https://reca.lc/belts) to compare belts. Select
 Wrap angle measures how far the belt wraps around a pulley. For a given center distance, increasing the difference in pulley size reduces wrap on the smaller pulley. Estimate the teeth in mesh as the small pulley tooth count × wrap angle ÷ 360°. For small pulleys or shock loads, check the belt manufacturer’s minimum pulley diameter, minimum teeth in mesh, and load ratings.
 :::
 
-## NICE HTD 5M Metal Timing Pulleys
+## NICE HTD 5M Metal Timing Pulleys (SplineXS Bore)
 
-Every pulley in this series uses the **HTD 5M tooth profile**, with a **12 mm face width** and a **16 mm overall width**. Flanges on both sides help keep the belt from moving sideways. Match the bore to your shaft (**1/2 in. hex** or **SplineXS**), then pick the tooth count for your ratio and available space. The 18T pulley is available with either bore. When selecting a belt, confirm its profile, pitch, and width, and check clearance in the assembly.
+<VariantPreview title="NICE HTD 5M Metal Timing Pulleys (SplineXS Bore)" label="Tooth count" initial="12T" options={splineXSPulleys} />
 
-<DocImage
-  src="/assets/docs/transmission/timing-pulley/metal-timing-pulleys.webp"
-  alt="Six NICE HTD 5M metal timing pulleys with hex or SplineXS bores"
-  variant="wide"
+<ProductTable
+  columns={[
+    { key: "sku", label: "SKU" },
+    { key: "weight", label: "Weight" },
+    { key: "bore", label: "Bore" },
+    { key: "teeth", label: "Tooth count", type: "link" },
+    { key: "faceWidth", label: "Face width" },
+    { key: "overallWidth", label: "Overall width" },
+    { key: "drawing", label: "Drawing", type: "pdf" },
+    { key: "model", label: "CAD model", type: "step" },
+    { key: "onshape", label: "Onshape", type: "onshape", align: "center" },
+  ]}
+  rows={[
+    { bore: "SplineXS", teeth: { label: "12T", href: "/assets/docs/transmission/timing-pulley/5m-12t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
+    { bore: "SplineXS", teeth: { label: "15T", href: "/assets/docs/transmission/timing-pulley/5m-15t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
+    { bore: "SplineXS", teeth: { label: "18T", href: "/assets/docs/transmission/timing-pulley/5m-18t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
+  ]}
 />
 
-### Specifications
+## NICE HTD 5M Metal Timing Pulleys (1/2 in. Hex Bore)
+
+<VariantPreview title="NICE HTD 5M Metal Timing Pulleys (1/2 in. Hex Bore)" label="Tooth count" initial="18T" options={hexPulleys} />
 
 <ProductTable
   columns={[
@@ -90,8 +108,5 @@ Every pulley in this series uses the **HTD 5M tooth profile**, with a **12 mm fa
     { bore: "1/2 in. hex", teeth: { label: "18T", href: "/assets/docs/transmission/timing-pulley/5m-18t-hex.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
     { bore: "1/2 in. hex", teeth: { label: "24T", href: "/assets/docs/transmission/timing-pulley/5m-24t-hex.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
     { bore: "1/2 in. hex", teeth: { label: "36T", href: "/assets/docs/transmission/timing-pulley/5m-36t-hex.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
-    { bore: "SplineXS", teeth: { label: "12T", href: "/assets/docs/transmission/timing-pulley/5m-12t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
-    { bore: "SplineXS", teeth: { label: "15T", href: "/assets/docs/transmission/timing-pulley/5m-15t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
-    { bore: "SplineXS", teeth: { label: "18T", href: "/assets/docs/transmission/timing-pulley/5m-18t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
   ]}
 />

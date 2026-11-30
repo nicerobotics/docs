@@ -6,7 +6,8 @@ sidebar:
   order: 30
 ---
 
-import { DocImage, MathBlock, ProductTable } from '~/components/mdx';
+import { DocImage, MathBlock, ProductTable, VariantPreview } from '~/components/mdx';
+import { hexPulleys, splineXSPulleys } from '~/content/docs/_data/timing-pulley-variants';
 
 同步带通过带齿与带轮齿槽啮合，把一个轴的转动传给另一个轴。只要带齿保持啮合，两轴的转速比就由带轮齿数决定。
 
@@ -38,6 +39,8 @@ import { DocImage, MathBlock, ProductTable } from '~/components/mdx';
   ]}
 />
 
+NICE HTD 5M 金属同步带轮采用双侧挡边，**齿宽 12 mm，总宽 16 mm**。挡边限制皮带沿轴向移动。选型时先匹配轴孔，再按传动比和安装空间选齿数。18T 有花键孔和六角孔两种版本。配带时请核对 HTD 5M 齿形、节距和皮带宽度。
+
 ## 传动比和转向
 
 转速比按**从动轮转速 ÷ 主动轮转速 = 主动轮齿数 ÷ 从动轮齿数**计算。
@@ -62,17 +65,32 @@ import { DocImage, MathBlock, ProductTable } from '~/components/mdx';
 包角是同步带与带轮接触的圆弧所对应的角度。同样的中心距下，两个带轮尺寸相差越大，小轮的包角越小。可用「小轮齿数 × 包角 ÷ 360°」估算同时啮合的齿数。选用小齿数带轮或承受冲击载荷时，按所选皮带的厂家资料核对最小轮径、啮合齿数和额定负载。
 :::
 
-## NICE HTD 5M 金属同步带轮
+## NICE HTD 5M 金属同步带轮（SplineXS 花键孔）
 
-全系列采用 **HTD 5M 齿形**和双侧挡边，**齿宽 12 mm，总宽 16 mm**。挡边限制皮带的轴向移动。选型时先按轴端选择 **1/2 英寸六角孔**或 **SplineXS 花键孔**，再按速比和安装空间选齿数。18T 同时有两种轴孔。配带时请核对 HTD 5M 齿形、节距、皮带宽度和安装空间。
+<VariantPreview title="NICE HTD 5M 金属同步带轮（SplineXS 花键孔）" label="齿数" initial="12T" options={splineXSPulleys} />
 
-<DocImage
-  src="/assets/docs/transmission/timing-pulley/metal-timing-pulleys.webp"
-  alt="六款 NICE HTD 5M 金属同步带轮，带有六角孔或 SplineXS 花键孔"
-  variant="wide"
+<ProductTable
+  columns={[
+    { key: "sku", label: "SKU" },
+    { key: "weight", label: "重量" },
+    { key: "bore", label: "轴孔" },
+    { key: "teeth", label: "齿数", type: "link" },
+    { key: "faceWidth", label: "齿宽" },
+    { key: "overallWidth", label: "总宽" },
+    { key: "drawing", label: "图纸", type: "pdf" },
+    { key: "model", label: "模型", type: "step" },
+    { key: "onshape", label: "Onshape", type: "onshape", align: "center" },
+  ]}
+  rows={[
+    { bore: "SplineXS 花键孔", teeth: { label: "12T", href: "/assets/docs/transmission/timing-pulley/5m-12t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
+    { bore: "SplineXS 花键孔", teeth: { label: "15T", href: "/assets/docs/transmission/timing-pulley/5m-15t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
+    { bore: "SplineXS 花键孔", teeth: { label: "18T", href: "/assets/docs/transmission/timing-pulley/5m-18t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
+  ]}
 />
 
-### 规格
+## NICE HTD 5M 金属同步带轮（1/2 英寸六角孔）
+
+<VariantPreview title="NICE HTD 5M 金属同步带轮（1/2 英寸六角孔）" label="齿数" initial="18T" options={hexPulleys} />
 
 <ProductTable
   columns={[
@@ -90,8 +108,5 @@ import { DocImage, MathBlock, ProductTable } from '~/components/mdx';
     { bore: "1/2 英寸六角孔", teeth: { label: "18T", href: "/assets/docs/transmission/timing-pulley/5m-18t-hex.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
     { bore: "1/2 英寸六角孔", teeth: { label: "24T", href: "/assets/docs/transmission/timing-pulley/5m-24t-hex.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
     { bore: "1/2 英寸六角孔", teeth: { label: "36T", href: "/assets/docs/transmission/timing-pulley/5m-36t-hex.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
-    { bore: "SplineXS 花键孔", teeth: { label: "12T", href: "/assets/docs/transmission/timing-pulley/5m-12t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
-    { bore: "SplineXS 花键孔", teeth: { label: "15T", href: "/assets/docs/transmission/timing-pulley/5m-15t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
-    { bore: "SplineXS 花键孔", teeth: { label: "18T", href: "/assets/docs/transmission/timing-pulley/5m-18t-splinexs.webp" }, faceWidth: "12 mm", overallWidth: "16 mm" },
   ]}
 />
