@@ -328,6 +328,15 @@ with sync_playwright() as p:
                         for href in page.locator('#starlight__sidebar a').evaluate_all('(els)=>els.map(a=>a.getAttribute("href"))'):
                             assert href.startswith(prefix+'/'+path.strip('/').split('/')[0]+'/'), (lang,path,href)
                         page.locator('starlight-menu-button button').click()
+                    if path in ('/transmission/gear/', '/transmission/timing-pulley/'):
+                        article = page.locator('.sl-markdown-content').bounding_box()
+                        center = article['x'] + article['width'] / 2
+                        for panel in page.locator('variant-preview').all():
+                            image = panel.locator('img').bounding_box()
+                            wheel = panel.get_by_role('listbox').bounding_box()
+                            assert abs(image['x'] + image['width'] / 2 - center) <= 1, (lang, width, path, image, article)
+                            assert image['x'] + image['width'] <= wheel['x']
+                            assert wheel['x'] + wheel['width'] <= article['x'] + article['width'] + 1
                     if path=='/transmission/gear/' and width==390 and theme=='light':
                         check_pending_gear_photo(page)
                         check_gear_previews(page)
