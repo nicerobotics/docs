@@ -7,7 +7,8 @@ sidebar:
 ---
 
 
-import { BuyButton, DocImage, ProductTable } from '~/components/mdx';
+import { BuyButton, DocImage, ProductTable, VariantPreview } from '~/components/mdx';
+import { siliconeWheels } from '~/content/docs/_data/silicone-wheel-variants';
 
 <DocImage src="/assets/docs/wheels/image_1.png" alt="NICE plastic-core silicone wheel range" />
 
@@ -23,7 +24,7 @@ These plastic-core silicone wheels share a consistent design across the range:
 
 <BuyButton href="https://item.taobao.com/item.htm?id=1058455268405&mi_id=0000Ewh0eXUMSciAuIxx3mpc4JOUHQ8cV3ZAGScLhRNwLsA&spm=a21xtw.29178619.0.0&xxc=shop" />
 
-<DocImage src="/assets/docs/wheels/image_2inch.png" alt="2-inch plastic-core silicone wheels" />
+<VariantPreview title="2-inch plastic-core silicone wheel" label="Shore hardness" initial="30A" options={siliconeWheels[2]} />
 
 <ProductTable
   columns={[
@@ -128,7 +129,7 @@ These plastic-core silicone wheels share a consistent design across the range:
 
 <BuyButton href="https://item.taobao.com/item.htm?id=1058455268405&mi_id=0000Ewh0eXUMSciAuIxx3mpc4JOUHQ8cV3ZAGScLhRNwLsA&spm=a21xtw.29178619.0.0&xxc=shop" />
 
-<DocImage src="/assets/docs/wheels/image_3inch.png" alt="3-inch plastic-core silicone wheels" />
+<VariantPreview title="3-inch plastic-core silicone wheel" label="Shore hardness" initial="30A" options={siliconeWheels[3]} />
 
 <ProductTable
   columns={[
@@ -235,7 +236,7 @@ These plastic-core silicone wheels share a consistent design across the range:
 
 <BuyButton href="https://item.taobao.com/item.htm?id=1058455268405&mi_id=0000Ewh0eXUMSciAuIxx3mpc4JOUHQ8cV3ZAGScLhRNwLsA&spm=a21xtw.29178619.0.0&xxc=shop" />
 
-<DocImage src="/assets/docs/wheels/image_4inch.png" alt="4-inch plastic-core silicone wheels" />
+<VariantPreview title="4-inch plastic-core silicone wheel" label="Shore hardness" initial="30A" options={siliconeWheels[4]} />
 
 <ProductTable
   columns={[

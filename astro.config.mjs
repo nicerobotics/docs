@@ -57,7 +57,6 @@ export default defineConfig({
 				Sidebar: './src/components/NiceSidebar.astro',
 				TableOfContents: './src/components/NiceTableOfContents.astro',
 				TwoColumnContent: './src/components/NiceTwoColumnContent.astro',
-				MobileTableOfContents: './src/components/EmptyMobileTableOfContents.astro',
 				MobileMenuFooter: './src/components/NiceMobileMenuFooter.astro',
 			},
 			sidebar: [

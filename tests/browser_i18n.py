@@ -157,6 +157,51 @@ def check_pulley_previews(page):
             # The source images have different aspect ratios. Each image box must fit its frame.
             assert all(abs(photo[key] - frame[key]) <= 1 for key in ('x', 'y', 'width', 'height')), (expected_src, photo, frame)
 
+def check_tube_plug_previews(page):
+    panel = page.locator('variant-preview')
+    rows = panel.locator('xpath=following::table[1]').locator('tbody tr')
+    panel.locator('.frame').scroll_into_view_if_needed()
+    for index, wall in enumerate(('1.5', '2', '3')):
+        if index:
+            panel.locator('[data-step="1"]').click()
+        image = panel.locator('img')
+        expect(image).to_have_attribute('src', f'/assets/docs/hardware/tube-plugs/2550-{wall}mm.webp')
+        selected = panel.get_by_role('option', selected=True)
+        expect(selected).to_have_text(f'{wall} mm')
+        assert selected.evaluate('''el => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const text = range.getBoundingClientRect();
+            const row = el.getBoundingClientRect();
+            return range.getClientRects().length === 1 &&
+                text.left >= row.left && text.right <= row.right &&
+                text.top >= row.top && text.bottom <= row.bottom;
+        }'''), wall
+        cells = rows.nth(index).get_by_role('cell')
+        expect(cells.nth(2)).to_have_text(f'{wall}mm')
+        expect(panel.locator('figcaption')).to_have_text(cells.first.inner_text())
+        page.wait_for_function('im => im.complete && im.naturalWidth === 720', arg=image.element_handle())
+        image.evaluate('(im) => im.decode()')
+
+def check_silicone_wheel_previews(page):
+    panels = page.locator('variant-preview').all()
+    assert len(panels) == 3
+    for diameter, panel in enumerate(panels, start=2):
+        track = panel.get_by_role('listbox')
+        rows = panel.locator('xpath=following::table[1]').locator('tbody tr')
+        assert rows.count() == 3
+        for index, hardness in enumerate(('30A', '45A', '60A')):
+            if index:
+                track.press('ArrowDown')
+            cells = rows.nth(index).get_by_role('cell')
+            expect(cells.nth(2)).to_have_text(hardness)
+            expect(track.get_by_role('option', selected=True)).to_have_text(hardness)
+            image = panel.locator('img')
+            expect(image).to_have_attribute('src', f'/assets/docs/wheels/silicone-wheel/{diameter}in-{hardness.lower()}.webp')
+            expect(panel.locator('figcaption')).to_have_text(cells.first.inner_text())
+            image.scroll_into_view_if_needed()
+            image.evaluate('(im) => im.decode()')
+
 def check_roller_configurator(page):
     panel = page.locator('product-configurator')
     groups = panel.get_by_role('group')
@@ -284,6 +329,30 @@ with sync_playwright() as p:
     page.locator('[data-language-select]').focus();page.keyboard.press('Home');page.keyboard.press('Enter')
     ctx.close()
 
+    ctx = context(['zh-CN'])
+    page = ctx.new_page()
+    page.goto(BASE + '/transmission/gear/')
+    for width in (1324, 1104, 960, 959, 667):
+        page.set_viewport_size({'width': width, 'height': 800})
+        sidebar = page.locator('.right-sidebar-panel')
+        compact = page.locator('mobile-starlight-toc')
+        assert sidebar.is_visible() == (width >= 960)
+        assert compact.locator('summary').is_visible() == (width < 960)
+        if width < 960:
+            compact.locator('summary').click()
+            toc = compact
+        else:
+            toc = sidebar
+            box = toc.bounding_box()
+            article = page.locator('.sl-markdown-content').bounding_box()
+            assert article['x'] + article['width'] <= box['x'] + 1
+            assert box['x'] + box['width'] <= width + 1
+        toc.get_by_role('link', name='中心距', exact=True).click()
+        assert unquote(urlparse(page.url).fragment) == '中心距'
+        if width < 960:
+            expect(compact.locator('details')).not_to_have_attribute('open', '')
+    ctx.close()
+
     paths=['/', '/transmission/gear/', '/transmission/timing-pulley/', '/hardware/tube-plugs/', '/structure/tube/', '/wheels/silicone-wheel/', '/wheels/roller-system/']
     for lang, prefix in PREFIX.items():
         for width, height in [(1440,900),(390,844),(320,568)]:
@@ -328,7 +397,7 @@ with sync_playwright() as p:
                         for href in page.locator('#starlight__sidebar a').evaluate_all('(els)=>els.map(a=>a.getAttribute("href"))'):
                             assert href.startswith(prefix+'/'+path.strip('/').split('/')[0]+'/'), (lang,path,href)
                         page.locator('starlight-menu-button button').click()
-                    if path in ('/transmission/gear/', '/transmission/timing-pulley/'):
+                    if path in ('/transmission/gear/', '/transmission/timing-pulley/', '/hardware/tube-plugs/', '/wheels/silicone-wheel/'):
                         article = page.locator('.sl-markdown-content').bounding_box()
                         center = article['x'] + article['width'] / 2
                         for panel in page.locator('variant-preview').all():
@@ -342,6 +411,10 @@ with sync_playwright() as p:
                         check_gear_previews(page)
                     if path=='/transmission/timing-pulley/' and width==390 and theme=='light':
                         check_pulley_previews(page)
+                    if path=='/hardware/tube-plugs/' and width==390 and theme=='light':
+                        check_tube_plug_previews(page)
+                    if path=='/wheels/silicone-wheel/' and width==390 and theme=='light':
+                        check_silicone_wheel_previews(page)
                     if path=='/wheels/roller-system/' and width==1440 and theme=='light':
                         check_roller_configurator(page)
                     if path=='/wheels/roller-system/' and width==390:

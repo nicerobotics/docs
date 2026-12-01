@@ -7,7 +7,8 @@ sidebar:
 ---
 
 
-import { BuyButton, DocImage, ProductTable } from '~/components/mdx';
+import { BuyButton, DocImage, ProductTable, VariantPreview } from '~/components/mdx';
+import { tubePlugs2550 } from '~/content/docs/_data/tube-plug-variants';
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
@@ -129,7 +130,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### 2550方管塞 (用于25mm×50mm方管)
 
-<DocImage src="/assets/docs/hardware/2550.png" alt="方管塞 6" width={375} />
+<VariantPreview title="2550 方管塞" label="适配壁厚" initial="1.5 mm" options={tubePlugs2550} wideLabels />
 
 <ProductTable
   columns={[

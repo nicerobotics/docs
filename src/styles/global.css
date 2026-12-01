@@ -41,7 +41,6 @@
 	--sl-sidebar-pad-x: 1rem;
 	--sl-content-width: 47.5rem;
 	--sl-content-inline-start: 0rem;
-	--sl-mobile-toc-height: 0rem;
 	--nice-shell-max-width: 86rem;
 	--nice-shell-edge: max(1rem, calc((100% - var(--nice-shell-max-width)) / 2));
 	--sl-color-accent-low: var(--color-accent-100);
@@ -98,8 +97,10 @@
 		}
 	}
 
-	html {
-		--sl-mobile-toc-height: 0rem !important;
+	@media (min-width: 60rem) {
+		html[data-has-toc] {
+			--sl-mobile-toc-height: 0rem;
+		}
 	}
 
 	html:not([data-has-sidebar]) {

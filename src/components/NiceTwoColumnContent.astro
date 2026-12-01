@@ -16,7 +16,7 @@ const hasToc = Boolean(Astro.locals.starlightRoute.toc);
 </div>
 
 <style>
-	@layer starlight.core {
+	@layer starlight {
 		.nice-two-column {
 			--nice-content-column-width: calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
 			--nice-toc-width: 14.25rem;
@@ -28,44 +28,69 @@ const hasToc = Boolean(Astro.locals.starlightRoute.toc);
 			min-width: 0;
 		}
 
-		@media (min-width: 72rem) {
-			.nice-two-column {
-				max-width: var(--nice-content-column-width);
-				margin-inline: auto;
-			}
-
-			.right-sidebar-container {
-				display: none;
-			}
-
+		@media (min-width: 60rem) {
 			.right-sidebar {
 				position: sticky;
 				top: var(--sl-nav-height);
-				width: 100%;
-				height: calc(100vh - var(--sl-nav-height));
+				max-height: calc(100vh - var(--sl-nav-height));
 				overflow-y: auto;
-				scrollbar-width: none;
+			}
+		}
+
+		/* Starlight normally switches from its compact TOC at 72rem. */
+		@media (60rem <= width < 72rem) {
+			.right-sidebar :global(mobile-starlight-toc) {
+				display: none;
 			}
 
-			.main-pane {
-				order: 1;
-				width: auto;
+			.right-sidebar :global(.right-sidebar-panel) {
+				display: block;
+			}
+		}
+
+		@media (60rem <= width < 88rem) {
+			.has-toc {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) clamp(10rem, 16vw, var(--nice-toc-width));
+				padding-inline-end: var(--nice-shell-edge);
+			}
+
+			.has-toc .main-pane {
+				grid-column: 1;
+				grid-row: 1;
+			}
+
+			.right-sidebar-container {
+				grid-column: 2;
+				grid-row: 1;
+			}
+		}
+
+		@media (80rem <= width < 88rem) {
+			:global([data-has-sidebar]) .has-toc {
+				margin-inline-start: calc(var(--nice-shell-edge) + var(--sl-sidebar-width));
+			}
+		}
+
+		@media (min-width: 72rem) {
+			.nice-two-column:not(.has-toc) {
+				max-width: var(--nice-content-column-width);
+				margin-inline: auto;
 			}
 		}
 
 		@media (min-width: 88rem) {
-			.right-sidebar-container {
-				display: block;
+			.has-toc {
+				max-width: var(--nice-content-column-width);
+				margin-inline: auto;
 			}
 
 			.right-sidebar {
 				position: fixed;
-				inset-block-start: var(--sl-nav-height);
 				inset-inline-start: calc(
 					(100% + var(--nice-content-column-width)) / 2 + var(--nice-toc-gap)
 				);
 				width: var(--nice-toc-width);
-				max-height: calc(100vh - var(--sl-nav-height));
 			}
 		}
 	}

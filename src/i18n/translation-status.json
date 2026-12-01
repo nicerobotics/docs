@@ -111,10 +111,10 @@
     }
   },
   "hardware/tube-plugs": {
-    "sourceHash": "f7faf83e459fe70c4f30596e2134e83de5bada0c1806114a634aa8cf1ce51c1f",
+    "sourceHash": "142535d01abfbf693d21fb98ca49bd0c4c309446ee6f78141c70b95255baad67",
     "translationHashes": {
-      "zh-Hant": "d683b43e202960d95d59e023bf639b6ee9f3c8e79c45e521cd197bd262ef481c",
-      "en": "2ef7d4f7737d5f6029b4246383404bbd45af17d33c82bb8d8b5a7798fb03d52a"
+      "zh-Hant": "ce04977275b20d48288a6b4507a19670f3ba4988a134d50e7efaf2a7fadefbee",
+      "en": "2e2c10812de9705208dceb8ca17f6546ad72239f8e13c3eabee4824133daeb49"
     },
     "anchors": {
       "zh-CN": [
@@ -444,10 +444,10 @@
     }
   },
   "wheels/silicone-wheel": {
-    "sourceHash": "c90e4e14145fe91590413fd3ab3e1ecd8c0c1f71e9c3b9763b29592835b22869",
+    "sourceHash": "9c9eb033e66ab0dc15913ead0b15ce42e30a8a6f48d10c406f985977d7bc9bee",
     "translationHashes": {
-      "zh-Hant": "14fc50b696e749339c4b1d898553a01faae1f791ba4e2637d141799e9e74bd08",
-      "en": "f7eb4eb91e9e1d44cdfff1fa3041764494285bb76ad6127416442281a357b1dc"
+      "zh-Hant": "7d73edf5650c0ef0d98d4a2c745f91cc6fd45e30eef0fbfe94fe87ce79d2d4ff",
+      "en": "4320d84ab1524e7c5c47c39f1784839a112291ea3a6bc6a4516e6c5fa3c99d53"
     },
     "anchors": {
       "zh-CN": [
