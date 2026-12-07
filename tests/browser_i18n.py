@@ -239,8 +239,65 @@ def check_roller_configurator(page):
         assert screws.locator('[data-qty]').text_content() == ('×4' if count else '×0')
         assert panel.locator('[data-slot="shaft-screw"] [data-detail]').text_content() == ['M5*45', 'M5*60', 'M5*80'][count]
         anchor = panel.locator('[data-guide]').get_attribute('href')[1:]
-        assert page.locator('h4').evaluate_all('(els, id) => els.some(el => el.id === id)', anchor)
+        panel.locator('[data-guide]').click()
+        selected = page.locator('configuration-guide .choices [aria-selected="true"]')
+        expect(selected).to_have_attribute('id', anchor)
+        expect(page.locator('configuration-guide .route:visible')).to_have_count(1)
         previous_diameter = diameter
+
+def check_assembly_steps(page):
+    groups = page.locator('starlight-tabs').filter(has=page.locator('assembly-step-video'))
+    expect(groups).to_have_count(3)
+    choices = page.locator('configuration-guide .choices [role="tab"]')
+    expect(choices).to_have_count(3)
+    previous = None
+    for index, (group, family, durations) in enumerate(zip(groups.all(), ('plug', 'single', 'double'),
+                                         ([12, 10, 16], [12, 9, 10, 16], [12, 9, 10, 16]))):
+        choices.nth(index).click()
+        expect(group).to_be_visible()
+        expect(page.locator('configuration-guide video:visible')).to_have_count(1)
+        if previous is not None:
+            expect(previous).to_have_js_property('paused', True)
+        check_assembly_route(page, group, family, durations)
+        previous = group.locator("video").first
+
+def check_assembly_route(page, group, family, durations):
+    steps = group.locator('assembly-step-video')
+    expect(steps).to_have_count(len(durations))
+    expect(steps.locator('details, img')).to_have_count(0)
+    tabs = group.get_by_role('tab')
+    for index, duration in enumerate(durations):
+        tabs.nth(index).click()
+        video = steps.nth(index).locator('video')
+        expect(video).to_be_visible()
+        replay = steps.nth(index).get_by_role('button', include_hidden=True)
+        expect(video).to_have_js_property('controls', False)
+        expect(video).to_have_js_property('paused', False)
+        expect(replay).to_be_hidden()
+        expect(video).to_have_js_property('videoWidth', 960)
+        expect(video).to_have_js_property('duration', duration)
+        assert video.get_attribute('poster').endswith(f'{family}-{index + 1}.webp')
+        box = video.bounding_box()
+        assert box['width'] <= page.viewport_size['width']
+        assert abs(box['height'] - box['width'] * 9 / 16) < 1, box
+        bar = tabs.first.locator('xpath=ancestor::*[contains(@class,"tablist-wrapper")][1]').bounding_box()
+        assert abs(box['y'] - bar['y'] - bar['height']) < 2
+        if index == 0:
+            tabs.nth(1).click()
+            expect(video).to_have_js_property('paused', True)
+            expect(video).to_have_js_property('currentTime', 0)
+            tabs.first.click()
+            expect(video).to_have_js_property('paused', False)
+        video.evaluate('(v) => { v.currentTime = v.duration - 0.15 }')
+        expect(video).to_have_js_property('ended', True)
+        expect(tabs.nth(index)).to_have_attribute('aria-selected', 'true')
+        expect(replay).to_be_visible()
+        expect(replay).to_have_text(re.compile('重播|Replay'))
+        replay.click()
+        expect(video).to_have_js_property('ended', False)
+        expect(video).to_have_js_property('paused', False)
+        expect(replay).to_be_hidden()
+    tabs.first.click()
 
 with sync_playwright() as p:
     browser = p.chromium.launch(channel=os.environ.get('NICE_BROWSER_CHANNEL', 'chrome'), headless=True)
@@ -415,6 +472,8 @@ with sync_playwright() as p:
                         check_tube_plug_previews(page)
                     if path=='/wheels/silicone-wheel/' and width==390 and theme=='light':
                         check_silicone_wheel_previews(page)
+                    if path=='/wheels/roller-system/' and theme=='light' and width in (390, 1440):
+                        check_assembly_steps(page)
                     if path=='/wheels/roller-system/' and width==1440 and theme=='light':
                         check_roller_configurator(page)
                     if path=='/wheels/roller-system/' and width==390:

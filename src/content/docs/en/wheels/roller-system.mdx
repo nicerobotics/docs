@@ -7,9 +7,9 @@ sidebar:
 ---
 
 
-import { BuyButton, DocImage, ProductTable, ProductConfigurator } from '~/components/mdx';
+import { ConfigurationGuide, StepVideo, BuyButton, DocImage, ProductTable, ProductConfigurator } from '~/components/mdx';
 
-import { rollerConfigurations } from '~/content/docs/_data/roller-configurations';
+import { rollerConfigurations, rollerGuideVariants } from '~/content/docs/_data/roller-configurations';
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
@@ -292,102 +292,87 @@ The NICE Roller System is a modular solution for FRC intakes, indexers, and shoo
 
 ### Assembly Guide
 
-:::caution
+<ConfigurationGuide label="Choose a configuration" note="For 31 mm and 46 mm roller end plugs" toolsLabel="Tools" tools={["Manual press or bearing press", "Metric hex keys (2.0, 3.0, 4.0 mm)", "External retaining-ring pliers", "11 mm thin open-end wrench"]} variants={rollerGuideVariants('en')}>
 
-Check which configuration you are building, then follow the matching instructions below.
+<Tabs slot="plug">
 
-:::
+<TabItem label="Press bearings">
 
-#### Tools Required
-
-You will need:
-
-* Metric hex keys (2.0, 3.0, 4.0)
-* External retaining-ring pliers
-
-#### End Plug Only
-
-<Tabs>
-
-<TabItem label="Step 1">
-
-<DocImage src="/assets/docs/wheels/SH1.png" alt="Pressing bearings into the end plug" caption="Use a suitable bearing press tool to install the bearings at both ends." />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-1.mp4" poster="/assets/docs/wheels/roller-system/plug-1.webp" alt="Pressing bearings into the end plug" caption="Use a manual press or bearing press to seat one 6701ZZ bearing in the plug. Turn the plug over and press the second bearing into the opposite end." />
 
 </TabItem>
 
-<TabItem label="Step 2">
+<TabItem label="Fit shaft">
 
-<DocImage src="/assets/docs/wheels/SH2.png" alt="Installing the short shaft and retaining ring" caption="Insert the short roller shaft and seat the retaining ring in its groove." />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-2.mp4" poster="/assets/docs/wheels/roller-system/plug-2.webp" alt="Installing the short shaft and retaining ring" caption="Insert the short shaft (NICE-07-05-004) from the rear of the plug. Use external retaining ring pliers to seat the Ø12 ring in the shaft groove." />
 
 </TabItem>
 
-<TabItem label="Step 3">
+<TabItem label="Fit tube">
 
-<DocImage src="/assets/docs/wheels/SH3.png" alt="Securing the end plug in the roller tube" caption="Fit the end plug into the roller tube and tighten the screws." />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-3.mp4" poster="/assets/docs/wheels/roller-system/plug-3.webp" alt="Securing the end plug in the roller tube" caption="Fit the plug into the tube. Tighten the four M5×8 tube wall screws (provide your own). Slide an 11 mm thin open-end wrench onto the shaft flats beside the retaining-ring groove. Hold the wrench steady and use a hex key to tighten the central M5×45 button head screw." />
 
 </TabItem>
 
 </Tabs>
 
-#### End Plug + One Timing Pulley
+<Tabs slot="single">
 
-<Tabs>
+<TabItem label="Press bearings">
 
-<TabItem label="Step 1">
-
-<DocImage src="/assets/docs/wheels/SP1.png" alt="Pressing bearings into the single-pulley assembly" caption="Use a suitable bearing press tool to install the bearings on both sides." />
+<StepVideo src="/assets/docs/wheels/roller-system/single-1.mp4" poster="/assets/docs/wheels/roller-system/single-1.webp" alt="Pressing bearings into the single-pulley assembly" caption="Press one 6701ZZ bearing into the outer end of the pulley and the other into the opposite end of the plug." />
 
 </TabItem>
 
-<TabItem label="Step 2">
+<TabItem label="Fasten pulley">
 
-<DocImage src="/assets/docs/wheels/SP2.png" alt="Fastening the single pulley" caption="Tighten the four M3 screws in a diagonal pattern." />
-
-</TabItem>
-
-<TabItem label="Step 3">
-
-<DocImage src="/assets/docs/wheels/SP3.png" alt="Installing the standard shaft and retaining ring" caption="Insert the standard roller shaft and seat the retaining ring in its groove." />
+<StepVideo src="/assets/docs/wheels/roller-system/single-2.mp4" poster="/assets/docs/wheels/roller-system/single-2.webp" alt="Fastening the single pulley" caption="Align the pulley with the plug. Insert the four M3×22 button head screws from the pulley side and tighten them in a diagonal pattern." />
 
 </TabItem>
 
-<TabItem label="Step 4">
+<TabItem label="Fit shaft">
 
-<DocImage src="/assets/docs/wheels/SP4.png" alt="Securing the single-pulley assembly in the tube" caption="Fit the end plug into the roller tube and tighten the screws." />
+<StepVideo src="/assets/docs/wheels/roller-system/single-3.mp4" poster="/assets/docs/wheels/roller-system/single-3.webp" alt="Installing the standard shaft and retaining ring" caption="Insert the standard shaft (NICE-07-05-005) from the plug side. Use external retaining ring pliers to seat the Ø12 ring in the groove on the pulley side." />
+
+</TabItem>
+
+<TabItem label="Fit tube">
+
+<StepVideo src="/assets/docs/wheels/roller-system/single-4.mp4" poster="/assets/docs/wheels/roller-system/single-4.webp" alt="Securing the single-pulley assembly in the tube" caption="Fit the assembly into the tube. Tighten the four M5×8 tube wall screws (provide your own). Slide an 11 mm thin open-end wrench onto the shaft flats beside the retaining-ring groove. Hold the wrench steady and use a hex key to tighten the central M5×60 socket head screw." />
+
+</TabItem>
+
+</Tabs>
+
+<Tabs slot="double">
+
+<TabItem label="Press bearings">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-1.mp4" poster="/assets/docs/wheels/roller-system/double-1.webp" alt="Pressing bearings into the two-pulley assembly" caption="Use a manual press or bearing press to seat one 6701ZZ bearing in the outermost pulley and the other in the opposite end of the plug." />
+
+</TabItem>
+
+<TabItem label="Fasten pulleys">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-2.mp4" poster="/assets/docs/wheels/roller-system/double-2.webp" alt="Fastening the stacked pulleys" caption="Align the stacked pulleys with the end plug and tighten the four M3×35 button head screws in a diagonal pattern." />
+
+</TabItem>
+
+<TabItem label="Fit shaft">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-3.mp4" poster="/assets/docs/wheels/roller-system/double-3.webp" alt="Installing the long shaft and retaining ring" caption="Insert the long shaft (NICE-07-05-006) from the plug side. Use external retaining ring pliers to seat the Ø12 ring in the groove at the outer end." />
+
+</TabItem>
+
+<TabItem label="Fit tube">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-4.mp4" poster="/assets/docs/wheels/roller-system/double-4.webp" alt="Securing the two-pulley assembly in the tube" caption="Fit the assembly into the roller tube. Tighten the four M5×8 screws through the tube wall first (provide your own). Slide an 11 mm thin open-end wrench onto the shaft flats beside the retaining-ring groove. Hold the wrench steady and use a hex key to tighten the central M5×80 socket head screw." />
 
 </TabItem>
 
 </Tabs>
 
-#### End Plug + Two Timing Pulleys
-
-<Tabs>
-
-<TabItem label="Step 1">
-
-<DocImage src="/assets/docs/wheels/DP1.png" alt="Pressing bearings into the two-pulley assembly" caption="Use a suitable bearing press tool to install the bearings on both sides." />
-
-</TabItem>
-
-<TabItem label="Step 2">
-
-<DocImage src="/assets/docs/wheels/DP2.png" alt="Fastening the stacked pulleys" caption="Tighten the four M3 screws in a diagonal pattern." />
-
-</TabItem>
-
-<TabItem label="Step 3">
-
-<DocImage src="/assets/docs/wheels/DP3.png" alt="Installing the long shaft and retaining ring" caption="Insert the long roller shaft and seat the retaining ring in its groove." />
-
-</TabItem>
-
-<TabItem label="Step 4">
-
-<DocImage src="/assets/docs/wheels/DP4.png" alt="Securing the two-pulley assembly in the tube" caption="Fit the end plug into the roller tube and tighten the screws." />
-
-</TabItem>
-
-</Tabs>
+</ConfigurationGuide>
 
 ### Preparing the Roller Tube
 

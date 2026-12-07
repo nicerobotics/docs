@@ -67,6 +67,9 @@ const deadlineDisplay = campaign.deadline.replaceAll('-', '.');
   .sponsorship-toggle:focus-visible, .sponsorship-link:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: .5rem; }
   .sponsorship-reading-space { height: 20rem; }
   @keyframes sponsorship-polish { to { transform: translateX(70%); } }
+  @media (width < 80rem) {
+    :global(body:has(configuration-guide[data-in-view])) .sponsorship-float { visibility: hidden; }
+  }
   @media (min-width: 80rem) {
     .sponsorship-reading-space { display: none; }
   }

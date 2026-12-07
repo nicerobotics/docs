@@ -65,3 +65,10 @@ export function rollerConfigurations(locale: Locale): ConfigurationSet {
     initial: configurations[1],
   };
 }
+
+export function rollerGuideVariants(locale: Locale) {
+  const t = labels[locale];
+  return ['plug', 'single', 'double'].map((key, count) => ({
+    key, anchor: t.guides[count], label: t.stacks[count], image: image(`assembly-31-${count}`),
+  }));
+}

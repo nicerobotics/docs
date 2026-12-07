@@ -10,3 +10,5 @@ export { default as SpecList } from './SpecList.astro';
 export { default as SubpageGallery } from './SubpageGallery.astro';
 export { default as ProductConfigurator } from './ProductConfigurator.astro';
 export { default as VariantPreview } from './VariantPreview.astro';
+export { default as StepVideo } from './StepVideo.astro';
+export { default as ConfigurationGuide } from './ConfigurationGuide.astro';

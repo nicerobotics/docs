@@ -363,10 +363,10 @@
     }
   },
   "wheels/roller-system": {
-    "sourceHash": "7a8ec1d8dc82645691581856af940dc33a41539a77b54c8a1611cd512a6fd95b",
+    "sourceHash": "72aea80f835f97dcba0e54fdf36843ceec6338950b921fbc95ba88e077059b27",
     "translationHashes": {
-      "zh-Hant": "75e66ebac79c39d6809b1581da0038d2e61a042f35e6dd8c6447f57657d712a7",
-      "en": "99ef85ef58a0529bf4f8cfe4668b5e6b6a7f29141ff39608ef588be1acd5aa91"
+      "zh-Hant": "b3d59977e8fe367b58962cda32a0b8b79147d0d45ad07e664399a072af6b1bd7",
+      "en": "2aaf3094cf63a06531a7bd09eb23407ff18cbc62e055330ae44e78faa5b27353"
     },
     "anchors": {
       "zh-CN": [
@@ -378,10 +378,6 @@
         "滚轴同步带轮-nice-07-05-003",
         "滚轴转轴",
         "安装指南",
-        "工具清单",
-        "单滚轴塞",
-        "滚轴塞滚轴同步带轮",
-        "滚轴塞双滚轴同步带轮",
         "滚筒预加工",
         "滚筒系统",
         "硅胶防滑胶带",
@@ -396,10 +392,6 @@
         "滾筒時規皮帶輪-nice-07-05-003",
         "滾筒軸",
         "組裝指南",
-        "所需工具",
-        "僅端塞",
-        "端塞單時規皮帶輪",
-        "端塞雙時規皮帶輪",
         "滾筒圓管加工準備",
         "滾筒系統零件規格",
         "矽膠防滑膠帶",
@@ -414,10 +406,6 @@
         "roller-timing-pulley-nice-07-05-003",
         "roller-shafts",
         "assembly-guide",
-        "tools-required",
-        "end-plug-only",
-        "end-plug--one-timing-pulley",
-        "end-plug--two-timing-pulleys",
         "preparing-the-roller-tube",
         "roller-system-parts",
         "silicone-grip-tape",

@@ -7,9 +7,9 @@ sidebar:
 ---
 
 
-import { BuyButton, DocImage, ProductTable, ProductConfigurator } from '~/components/mdx';
+import { ConfigurationGuide, StepVideo, BuyButton, DocImage, ProductTable, ProductConfigurator } from '~/components/mdx';
 
-import { rollerConfigurations } from '~/content/docs/_data/roller-configurations';
+import { rollerConfigurations, rollerGuideVariants } from '~/content/docs/_data/roller-configurations';
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
@@ -294,102 +294,87 @@ NICE 滾筒系統是適用於 FRC 取物（Intake）、輸送定位（Indexer）
 
 ### 組裝指南
 
-:::caution
+<ConfigurationGuide label="選擇組裝配置" note="適用於 31 mm 與 46 mm 滾筒端塞" toolsLabel="所需工具" tools={["手動壓床或軸承壓裝設備", "公制內六角扳手（2.0、3.0、4.0 mm）", "外軸用扣環鉗", "11 mm 薄型開口扳手"]} variants={rollerGuideVariants('zh-Hant')}>
 
-請先確認要組裝的配置，再依下方對應步驟操作。
+<Tabs slot="plug">
 
-:::
+<TabItem label="壓入軸承">
 
-#### 所需工具
-
-請自行準備以下工具：
-
-* 公制內六角扳手（2.0、3.0、4.0）
-* 外軸用扣環鉗
-
-#### 僅端塞
-
-<Tabs>
-
-<TabItem label="步驟一">
-
-<DocImage src="/assets/docs/wheels/SH1.png" alt="將軸承壓入端塞" caption="使用專用壓裝工具，將兩端軸承壓入。" />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-1.mp4" poster="/assets/docs/wheels/roller-system/plug-1.webp" alt="將軸承壓入端塞" caption="用手動壓床或軸承壓裝設備，將一顆 6701ZZ 壓入端塞一端。翻轉端塞，再壓入另一顆軸承。" />
 
 </TabItem>
 
-<TabItem label="步驟二">
+<TabItem label="安裝滾筒軸">
 
-<DocImage src="/assets/docs/wheels/SH2.png" alt="安裝短版滾筒軸與扣環" caption="裝入短版滾筒軸，再將軸用扣環裝入軸槽。" />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-2.mp4" poster="/assets/docs/wheels/roller-system/plug-2.webp" alt="安裝短版滾筒軸與扣環" caption="從端塞後側裝入短版滾筒軸（NICE-07-05-004），用扣環鉗將 Φ12 軸用扣環裝入軸槽。" />
 
 </TabItem>
 
-<TabItem label="步驟三">
+<TabItem label="裝入滾筒">
 
-<DocImage src="/assets/docs/wheels/SH3.png" alt="將端塞鎖固於滾筒圓管" caption="將端塞裝入滾筒圓管，再鎖緊螺絲。" />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-3.mp4" poster="/assets/docs/wheels/roller-system/plug-3.webp" alt="將端塞鎖固於滾筒圓管" caption="裝好滾筒圓管，先鎖緊管壁上的四顆 M5×8 短螺絲（需自備）。將 11 mm 薄型開口扳手從側面卡住扣環槽旁的軸上平面，保持扳手不動，再用內六角扳手鎖緊軸心的 M5×45 圓頭螺絲。" />
 
 </TabItem>
 
 </Tabs>
 
-#### 端塞＋單時規皮帶輪
+<Tabs slot="single">
 
-<Tabs>
+<TabItem label="壓入軸承">
 
-<TabItem label="步驟一">
-
-<DocImage src="/assets/docs/wheels/SP1.png" alt="將軸承壓入單皮帶輪組件" caption="使用專用壓裝工具，分別壓入兩側軸承。" />
+<StepVideo src="/assets/docs/wheels/roller-system/single-1.mp4" poster="/assets/docs/wheels/roller-system/single-1.webp" alt="將軸承壓入單皮帶輪組件" caption="分別將一顆 6701ZZ 壓入皮帶輪外端與端塞另一端。" />
 
 </TabItem>
 
-<TabItem label="步驟二">
+<TabItem label="固定皮帶輪">
 
-<DocImage src="/assets/docs/wheels/SP2.png" alt="鎖固單皮帶輪" caption="以對角順序鎖緊四顆 M3 螺絲。" />
-
-</TabItem>
-
-<TabItem label="步驟三">
-
-<DocImage src="/assets/docs/wheels/SP3.png" alt="安裝標準版滾筒軸與扣環" caption="裝入標準版滾筒軸，再將軸用扣環裝入軸槽。" />
+<StepVideo src="/assets/docs/wheels/roller-system/single-2.mp4" poster="/assets/docs/wheels/roller-system/single-2.webp" alt="鎖固單皮帶輪" caption="對齊皮帶輪與端塞，從皮帶輪側裝入四顆 M3×22 圓頭螺絲，以對角順序鎖緊。" />
 
 </TabItem>
 
-<TabItem label="步驟四">
+<TabItem label="安裝滾筒軸">
 
-<DocImage src="/assets/docs/wheels/SP4.png" alt="將單皮帶輪組件鎖固於圓管" caption="將端塞裝入滾筒圓管，再鎖緊螺絲。" />
+<StepVideo src="/assets/docs/wheels/roller-system/single-3.mp4" poster="/assets/docs/wheels/roller-system/single-3.webp" alt="安裝標準版滾筒軸與扣環" caption="從端塞側裝入標準版滾筒軸（NICE-07-05-005），用扣環鉗將 Φ12 軸用扣環裝入皮帶輪外側的軸槽。" />
+
+</TabItem>
+
+<TabItem label="裝入滾筒">
+
+<StepVideo src="/assets/docs/wheels/roller-system/single-4.mp4" poster="/assets/docs/wheels/roller-system/single-4.webp" alt="將單皮帶輪組件鎖固於圓管" caption="裝好滾筒圓管，先鎖緊管壁上的四顆 M5×8 短螺絲（需自備）。將 11 mm 薄型開口扳手從側面卡住扣環槽旁的軸上平面，保持扳手不動，再用內六角扳手鎖緊軸心的 M5×60 杯頭螺絲。" />
+
+</TabItem>
+
+</Tabs>
+
+<Tabs slot="double">
+
+<TabItem label="壓入軸承">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-1.mp4" poster="/assets/docs/wheels/roller-system/double-1.webp" alt="將軸承壓入雙皮帶輪組件" caption="使用手動壓床或軸承壓裝設備，將兩顆 6701ZZ 分別壓入最外側皮帶輪與端塞另一端。" />
+
+</TabItem>
+
+<TabItem label="固定皮帶輪">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-2.mp4" poster="/assets/docs/wheels/roller-system/double-2.webp" alt="鎖固堆疊皮帶輪" caption="對齊雙皮帶輪與端塞，以對角順序鎖緊四顆 M3×35 圓頭螺絲。" />
+
+</TabItem>
+
+<TabItem label="安裝滾筒軸">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-3.mp4" poster="/assets/docs/wheels/roller-system/double-3.webp" alt="安裝長版滾筒軸與扣環" caption="從端塞側裝入長版滾筒軸（NICE-07-05-006），以扣環鉗將 Φ12 軸用扣環裝入外端軸槽。" />
+
+</TabItem>
+
+<TabItem label="裝入滾筒">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-4.mp4" poster="/assets/docs/wheels/roller-system/double-4.webp" alt="將雙皮帶輪組件鎖固於圓管" caption="裝好滾筒圓管，先鎖緊管壁上的四顆 M5×8 短螺絲（需自備）。將 11 mm 薄型開口扳手從側面卡住扣環槽旁的軸上平面，保持扳手不動，再用內六角扳手鎖緊軸心的 M5×80 杯頭螺絲。" />
 
 </TabItem>
 
 </Tabs>
 
-#### 端塞＋雙時規皮帶輪
-
-<Tabs>
-
-<TabItem label="步驟一">
-
-<DocImage src="/assets/docs/wheels/DP1.png" alt="將軸承壓入雙皮帶輪組件" caption="使用專用壓裝工具，分別壓入兩側軸承。" />
-
-</TabItem>
-
-<TabItem label="步驟二">
-
-<DocImage src="/assets/docs/wheels/DP2.png" alt="鎖固堆疊皮帶輪" caption="以對角順序鎖緊四顆 M3 螺絲。" />
-
-</TabItem>
-
-<TabItem label="步驟三">
-
-<DocImage src="/assets/docs/wheels/DP3.png" alt="安裝長版滾筒軸與扣環" caption="裝入長版滾筒軸，再將軸用扣環裝入軸槽。" />
-
-</TabItem>
-
-<TabItem label="步驟四">
-
-<DocImage src="/assets/docs/wheels/DP4.png" alt="將雙皮帶輪組件鎖固於圓管" caption="將端塞裝入滾筒圓管，再鎖緊螺絲。" />
-
-</TabItem>
-
-</Tabs>
+</ConfigurationGuide>
 
 ### 滾筒圓管加工準備
 

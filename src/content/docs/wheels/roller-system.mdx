@@ -7,9 +7,9 @@ sidebar:
 ---
 
 
-import { BuyButton, DocImage, ProductTable, ProductConfigurator } from '~/components/mdx';
+import { ConfigurationGuide, StepVideo, BuyButton, DocImage, ProductTable, ProductConfigurator } from '~/components/mdx';
 
-import { rollerConfigurations } from '~/content/docs/_data/roller-configurations';
+import { rollerConfigurations, rollerGuideVariants } from '~/content/docs/_data/roller-configurations';
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
@@ -292,102 +292,87 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 ### 安装指南
 
-:::caution
+<ConfigurationGuide label="选择安装配置" note="适用于 31 mm 和 46 mm 滚轴塞" toolsLabel="工具清单" tools={["手动压力机或轴承压装设备", "公制内六角扳手（2.0、3.0、4.0 mm）", "外轴用挡圈钳", "11 mm 薄开口扳手"]} variants={rollerGuideVariants('zh-CN')}>
 
-不同配置存在不同安装方式，请确认需要安装的配置
+<Tabs slot="plug">
 
-:::
+<TabItem label="压入轴承">
 
-#### 工具清单
-
-需要自备以下工具：
-
-* 公制内六角扳手（2.0、3.0、4.0）
-* 外轴用挡圈钳
-
-#### 单滚轴塞
-
-<Tabs>
-
-<TabItem label="步骤一">
-
-<DocImage src="/assets/docs/wheels/SH1.png" alt="滚轴系统 1" caption="使用专用工具压入两端轴承" />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-1.mp4" poster="/assets/docs/wheels/roller-system/plug-1.webp" alt="用手动压力机或轴承压装设备，将一颗 6701ZZ 压入滚轴塞一端。翻转塞体，再压入另一颗轴承。" caption="用手动压力机或轴承压装设备，将一颗 6701ZZ 压入滚轴塞一端。翻转塞体，再压入另一颗轴承。" />
 
 </TabItem>
 
-<TabItem label="步骤二">
+<TabItem label="安装转轴">
 
-<DocImage src="/assets/docs/wheels/SH2.png" alt="滚轴系统 2" caption="装入滚轴转轴（短轴），并将轴用挡圈装入轴槽" />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-2.mp4" poster="/assets/docs/wheels/roller-system/plug-2.webp" alt="从滚轴塞后侧装入短轴（NICE-07-05-004），用挡圈钳将 Φ12 轴用挡圈装入轴槽。" caption="从滚轴塞后侧装入短轴（NICE-07-05-004），用挡圈钳将 Φ12 轴用挡圈装入轴槽。" />
 
 </TabItem>
 
-<TabItem label="步骤三">
+<TabItem label="装入滚筒">
 
-<DocImage src="/assets/docs/wheels/SH3.png" alt="滚轴系统 3" caption="将滚轴塞套入滚筒并锁紧螺丝" />
+<StepVideo src="/assets/docs/wheels/roller-system/plug-3.mp4" poster="/assets/docs/wheels/roller-system/plug-3.webp" alt="装好滚筒，先拧紧管壁上的四颗 M5×8 短螺丝（需自备）。将 11 mm 薄开口扳手从侧面卡住卡簧槽旁的轴扁位，保持扳手不动，再用内六角扳手拧紧轴心的 M5×45 圆头螺丝。" caption="装好滚筒，先拧紧管壁上的四颗 M5×8 短螺丝（需自备）。将 11 mm 薄开口扳手从侧面卡住卡簧槽旁的轴扁位，保持扳手不动，再用内六角扳手拧紧轴心的 M5×45 圆头螺丝。" />
 
 </TabItem>
 
 </Tabs>
 
-#### 滚轴塞+滚轴同步带轮
+<Tabs slot="single">
 
-<Tabs>
+<TabItem label="压入轴承">
 
-<TabItem label="步骤一">
-
-<DocImage src="/assets/docs/wheels/SP1.png" alt="滚轴系统 4" caption="使用专用工具分别压入两侧轴承" />
+<StepVideo src="/assets/docs/wheels/roller-system/single-1.mp4" poster="/assets/docs/wheels/roller-system/single-1.webp" alt="分别将一颗 6701ZZ 压入带轮外端和滚轴塞另一端。" caption="分别将一颗 6701ZZ 压入带轮外端和滚轴塞另一端。" />
 
 </TabItem>
 
-<TabItem label="步骤二">
+<TabItem label="固定带轮">
 
-<DocImage src="/assets/docs/wheels/SP2.png" alt="滚轴系统 5" caption="对角紧固四颗M3螺丝" />
-
-</TabItem>
-
-<TabItem label="步骤三">
-
-<DocImage src="/assets/docs/wheels/SP3.png" alt="滚轴系统 6" caption="装入滚轴转轴（基础轴），并将轴用挡圈装入轴槽" />
+<StepVideo src="/assets/docs/wheels/roller-system/single-2.mp4" poster="/assets/docs/wheels/roller-system/single-2.webp" alt="对齐带轮和滚轴塞，从带轮侧装入四颗 M3×22 圆头螺丝，按对角顺序拧紧。" caption="对齐带轮和滚轴塞，从带轮侧装入四颗 M3×22 圆头螺丝，按对角顺序拧紧。" />
 
 </TabItem>
 
-<TabItem label="步骤四">
+<TabItem label="安装转轴">
 
-<DocImage src="/assets/docs/wheels/SP4.png" alt="滚轴系统 7" caption="将滚轴塞套入滚筒并锁紧螺丝" />
+<StepVideo src="/assets/docs/wheels/roller-system/single-3.mp4" poster="/assets/docs/wheels/roller-system/single-3.webp" alt="从滚轴塞侧装入基础轴（NICE-07-05-005），用挡圈钳将 Φ12 轴用挡圈装入带轮外侧的轴槽。" caption="从滚轴塞侧装入基础轴（NICE-07-05-005），用挡圈钳将 Φ12 轴用挡圈装入带轮外侧的轴槽。" />
+
+</TabItem>
+
+<TabItem label="装入滚筒">
+
+<StepVideo src="/assets/docs/wheels/roller-system/single-4.mp4" poster="/assets/docs/wheels/roller-system/single-4.webp" alt="装好滚筒，先拧紧管壁上的四颗 M5×8 短螺丝（需自备）。将 11 mm 薄开口扳手从侧面卡住卡簧槽旁的轴扁位，保持扳手不动，再用内六角扳手拧紧轴心的 M5×60 杯头螺丝。" caption="装好滚筒，先拧紧管壁上的四颗 M5×8 短螺丝（需自备）。将 11 mm 薄开口扳手从侧面卡住卡簧槽旁的轴扁位，保持扳手不动，再用内六角扳手拧紧轴心的 M5×60 杯头螺丝。" />
+
+</TabItem>
+
+</Tabs>
+
+<Tabs slot="double">
+
+<TabItem label="压入轴承">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-1.mp4" poster="/assets/docs/wheels/roller-system/double-1.webp" alt="用手动压力机或轴承压装设备，将两颗 6701ZZ 分别压入最外侧带轮和滚轴塞另一端。" caption="用手动压力机或轴承压装设备，将两颗 6701ZZ 分别压入最外侧带轮和滚轴塞另一端。" />
+
+</TabItem>
+
+<TabItem label="固定带轮">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-2.mp4" poster="/assets/docs/wheels/roller-system/double-2.webp" alt="将双带轮与滚轴塞对齐，按对角顺序锁紧四颗 M3×35 圆头螺丝。" caption="将双带轮与滚轴塞对齐，按对角顺序锁紧四颗 M3×35 圆头螺丝。" />
+
+</TabItem>
+
+<TabItem label="安装转轴">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-3.mp4" poster="/assets/docs/wheels/roller-system/double-3.webp" alt="从滚轴塞侧装入长轴（NICE-07-05-006），用挡圈钳将 Φ12 轴用挡圈装入外端轴槽。" caption="从滚轴塞侧装入长轴（NICE-07-05-006），用挡圈钳将 Φ12 轴用挡圈装入外端轴槽。" />
+
+</TabItem>
+
+<TabItem label="装入滚筒">
+
+<StepVideo src="/assets/docs/wheels/roller-system/double-4.mp4" poster="/assets/docs/wheels/roller-system/double-4.webp" alt="装好滚筒，先拧紧管壁上的四颗 M5×8 短螺丝（需自备）。将 11 mm 薄开口扳手从侧面卡住卡簧槽旁的轴扁位，保持扳手不动，再用内六角扳手拧紧轴心的 M5×80 杯头螺丝。" caption="装好滚筒，先拧紧管壁上的四颗 M5×8 短螺丝（需自备）。将 11 mm 薄开口扳手从侧面卡住卡簧槽旁的轴扁位，保持扳手不动，再用内六角扳手拧紧轴心的 M5×80 杯头螺丝。" />
 
 </TabItem>
 
 </Tabs>
 
-#### 滚轴塞+双滚轴同步带轮
-
-<Tabs>
-
-<TabItem label="步骤一">
-
-<DocImage src="/assets/docs/wheels/DP1.png" alt="滚轴系统 8" caption="使用专用工具分别压入两侧轴承" />
-
-</TabItem>
-
-<TabItem label="步骤二">
-
-<DocImage src="/assets/docs/wheels/DP2.png" alt="滚轴系统 9" caption="对角紧固四颗M3螺丝" />
-
-</TabItem>
-
-<TabItem label="步骤三">
-
-<DocImage src="/assets/docs/wheels/DP3.png" alt="滚轴系统 10" caption="装入滚轴转轴（长轴），并将轴用挡圈装入轴槽" />
-
-</TabItem>
-
-<TabItem label="步骤四">
-
-<DocImage src="/assets/docs/wheels/DP4.png" alt="滚轴系统 11" caption="将滚轴塞套入滚筒并锁紧螺丝" />
-
-</TabItem>
-
-</Tabs>
+</ConfigurationGuide>
 
 ### 滚筒预加工
 

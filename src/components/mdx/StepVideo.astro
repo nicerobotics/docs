@@ -1,0 +1,106 @@
+---
+import { RotateCcw } from '@lucide/astro';
+import { splitPath } from '../../i18n/locales';
+
+interface Props {
+  src: string;
+  poster: string;
+  caption: string;
+  alt: string;
+}
+const { src, poster, caption, alt } = Astro.props;
+const { locale } = splitPath(Astro.url.pathname);
+const copy = {
+  'zh-CN': { replay: '重播', play: '播放' },
+  'zh-Hant': { replay: '重播', play: '播放' },
+  en: { replay: 'Replay', play: 'Play' },
+}[locale];
+---
+<assembly-step-video class="not-content block">
+  <figure class="m-0">
+    <div class="stage">
+      <video playsinline muted disablepictureinpicture preload="none" src={src} poster={poster}
+        aria-label={alt} width="960" height="540"></video>
+      <button type="button" hidden data-play={copy.play} data-replay={copy.replay}>
+        <RotateCcw size={16} aria-hidden="true" /><span>{copy.replay}</span>
+      </button>
+    </div>
+    <figcaption>{caption}</figcaption>
+  </figure>
+</assembly-step-video>
+<style>
+  :global(.sl-markdown-content starlight-tabs .tablist-wrapper ~ [role='tabpanel']):has(> assembly-step-video) {
+    padding: 0;
+  }
+  .stage { position: relative; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  button:not([hidden]) {
+    position: absolute; right: .65rem; bottom: .65rem; display: inline-flex;
+    align-items: center; gap: .35rem; padding: .4rem .8rem; border: 0;
+    border-radius: 2rem; color: white; background: #282728; cursor: pointer;
+    font: inherit; font-size: .875rem;
+  }
+  figcaption { padding: .65rem 1rem .75rem; }
+</style>
+<script>
+  class AssemblyStepVideo extends HTMLElement {
+    private cleanUp?: () => void;
+    connectedCallback() {
+      const panels: HTMLElement[] = [];
+      for (let parent = this.parentElement; parent; parent = parent.parentElement) {
+        if (parent.matches('[role="tabpanel"]')) panels.push(parent);
+      }
+      const hidden = () => panels.some(panel => panel.hidden);
+      const video = this.querySelector('video');
+      const button = this.querySelector('button');
+      const label = button?.querySelector('span');
+      if (!panels.length || !video || !button || !label) return;
+      const events = new AbortController();
+      let attempt = 0;
+      const playStep = () => {
+        const current = ++attempt;
+        button.hidden = true;
+        if (video.currentTime !== 0) video.currentTime = 0;
+        video.play().catch(() => {
+          if (attempt !== current || hidden()) return;
+          label.textContent = button.dataset.play ?? '';
+          button.hidden = false;
+        });
+      };
+      const firstView = new IntersectionObserver(entries => {
+        if (!hidden() && entries.some(e => e.isIntersecting)) {
+          firstView.disconnect();
+          playStep();
+        }
+      }, { threshold: .25 });
+      if (!hidden()) firstView.observe(video);
+      const selection = new MutationObserver(() => {
+        firstView.disconnect();
+        if (hidden()) {
+          ++attempt;
+          video.pause();
+          if (video.currentTime !== 0) video.currentTime = 0;
+          button.hidden = true;
+        } else {
+          playStep();
+        }
+      });
+      panels.forEach(panel => selection.observe(panel, { attributes: true, attributeFilter: ['hidden'] }));
+      video.addEventListener('ended', () => {
+        if (!video.ended || hidden()) return;
+        label.textContent = button.dataset.replay ?? '';
+        button.hidden = false;
+      }, { signal: events.signal });
+      button.addEventListener('click', playStep, { signal: events.signal });
+      this.cleanUp = () => {
+        ++attempt;
+        events.abort();
+        firstView.disconnect();
+        selection.disconnect();
+        video.pause();
+      };
+    }
+    disconnectedCallback() { this.cleanUp?.(); }
+  }
+  if (!customElements.get('assembly-step-video')) customElements.define('assembly-step-video', AssemblyStepVideo);
+</script>
