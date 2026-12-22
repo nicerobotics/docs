@@ -57,7 +57,7 @@ def check_pending_gear_photo(page):
     track = panel.get_by_role('listbox')
     track.scroll_into_view_if_needed()
     expect(caption).to_have_text('NICE-02-01-003')
-    expect(photo).to_have_js_property('naturalWidth', 720)
+    expect(photo).to_have_js_property('naturalWidth', 1152)
     photo.evaluate('(image) => image.decode()')
     original = photo.element_handle()
     original_src = photo.get_attribute('src')
@@ -138,7 +138,7 @@ def check_pulley_previews(page):
         track = panel.get_by_role('listbox')
         labels = [f'{n}T' for n in teeth]
         assert track.get_by_role('option').all_text_contents() == labels
-        assert table.get_by_role('link').all_inner_texts() == labels
+        assert table.locator('a[href$=".webp"]').all_inner_texts() == labels
         for i, n in enumerate(teeth):
             if i:
                 track.press('ArrowDown')
@@ -147,6 +147,9 @@ def check_pulley_previews(page):
             expect(image).to_have_attribute('src', expected_src)
             expect(table.get_by_role('link', name=f'{n}T', exact=True)).to_have_attribute('href', expected_src)
             sku = table.locator('tbody tr').nth(i).get_by_role('cell').first.inner_text()
+            assert sku == f"NICE-02-03-{i + (4 if bore == 'splinexs' else 1):03d}"
+            model = table.locator('tbody tr').nth(i).locator('a[href$=".step"]')
+            expect(model).to_have_attribute('href', f'/downloads/transmission/timing-pulley/{sku}.step')
             expect(panel.locator('figcaption')).to_have_text(sku)
             image.scroll_into_view_if_needed()
             page.wait_for_function('im => im.complete && im.naturalWidth > 0', arg=image.element_handle())

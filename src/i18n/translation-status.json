@@ -246,10 +246,10 @@
     }
   },
   "transmission/gear": {
-    "sourceHash": "09a187fbc3d4bc525f69cfa7895ffb92becac5692327deef3a748a1237ec7d1e",
+    "sourceHash": "387dddf4c0fe4ef57e34fb6aade6a633c297cf7db8ff84025f3c6293b11a848e",
     "translationHashes": {
-      "zh-Hant": "755a63e4fb504da6117755fb5aa5d96454ee6e61c613c01a912f923e964ca326",
-      "en": "2f96e1b3846fa54e6ad31342f7fe8efb6cd3b07c0c44439eb597ce47f42f3d39"
+      "zh-Hant": "c8ff95e2973548eccc1cc0e857657563e9ab1545cfef959f2b901969b31d6f59",
+      "en": "9226a450ac54b0897f455e5da2cb8af27f579289228add885a058424a4548b5a"
     },
     "anchors": {
       "zh-CN": [
@@ -492,10 +492,10 @@
     }
   },
   "transmission/timing-pulley": {
-    "sourceHash": "6f17b004f06060476aa4fd051653157e8a236d2f09885d354685536cf14a9276",
+    "sourceHash": "2a3fec0445b4647d8a0b66c7f26b6d415ab764ee01b749e1f2162e62c43c1b90",
     "translationHashes": {
-      "zh-Hant": "6f4bff52fdcc079d5b008d8a09011e114dbccb676e488ef3d7ba0800c605dcb6",
-      "en": "b3ae501b6f3102164a374d929df56eebd94bde586f478476161030d0856af9c8"
+      "zh-Hant": "2ebac615f7aa12fb121f4401bcf442cafb843c397039b443a30c1a105360fe27",
+      "en": "9f58e948a972ae9cd75930c04428bad3de77de2d8eb54ae04043e952c7f68f56"
     },
     "anchors": {
       "zh-CN": [
