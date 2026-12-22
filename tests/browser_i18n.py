@@ -87,6 +87,28 @@ def check_pending_gear_photo(page):
     track.press('ArrowUp')
     expect(caption).to_have_text('NICE-02-01-003')
 
+def gear_outline_size(picture, teeth):
+    # A different camera on small gears used to make 24T -> 26T jump.
+    # Check the visible outline, since the containing frame never changes.
+    bounds = picture.evaluate('''im => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 400;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(im, 0, 0, 400, 400);
+        const rgba = ctx.getImageData(0, 0, 400, 400).data;
+        let left = 400, top = 400, right = 0, bottom = 0;
+        for (let i = 0; i < 400 * 400; i++) {
+            if (rgba[4*i+3] < 128) continue;
+            const x = i % 400, y = Math.floor(i / 400);
+            left = Math.min(left, x); right = Math.max(right, x);
+            top = Math.min(top, y); bottom = Math.max(bottom, y);
+        }
+        return [left, top, right, bottom];
+    }''')
+    left, top, right, bottom = bounds
+    assert abs(left + right - 399) <= 2 and abs(top + bottom - 399) <= 2, (teeth, bounds)
+    return right - left + 1, bottom - top + 1
+
 def check_gear_previews(page):
     panels = page.locator('variant-preview')
     assert panels.count() == 3
@@ -104,6 +126,7 @@ def check_gear_previews(page):
         rows = table.locator('tbody tr').all()
         assert len(rows) == len(expected)
         track.press('Home')
+        previous_size = None
         for i, (teeth, row) in enumerate(zip(expected, rows)):
             if i:
                 track.press('ArrowDown')
@@ -119,6 +142,14 @@ def check_gear_previews(page):
             assert f'/20dp-{teeth}t-' in picture.get_attribute('src')
             assert picture.get_attribute('src') == option.get_attribute('data-image')
             picture.evaluate('(im) => im.decode()')
+            if teeth >= 20:
+                size = gear_outline_size(picture, teeth)
+                if previous_size:
+                    assert max(abs(a - b) for a, b in zip(size, previous_size)) <= 8, (teeth, size, previous_size)
+                previous_size = size
+            else:
+                model = row.locator('a[href$=".step"]')
+                expect(model).to_have_attribute('href', f'/downloads/transmission/gear/{sku}.step')
         assert panel.locator('[data-step="1"]').is_disabled()
         panel.locator('[data-step="-1"]').click()
         assert track.get_by_role('option', selected=True).inner_text() == f'{expected[-2]}T'

@@ -246,10 +246,10 @@
     }
   },
   "transmission/gear": {
-    "sourceHash": "387dddf4c0fe4ef57e34fb6aade6a633c297cf7db8ff84025f3c6293b11a848e",
+    "sourceHash": "9b807aa6628d8841702eb6dc8a76d52b5729b1ec26ac154b8047c85860ad3e08",
     "translationHashes": {
-      "zh-Hant": "c8ff95e2973548eccc1cc0e857657563e9ab1545cfef959f2b901969b31d6f59",
-      "en": "9226a450ac54b0897f455e5da2cb8af27f579289228add885a058424a4548b5a"
+      "zh-Hant": "88e2f3892b48ca53e4d1f7735642e53dc016d97e69677163d6d54845a1b1dbaf",
+      "en": "217b1d3063e6bdffe5ca6f06d92ee0915fba7764530550ba93e8aa39d3229d5f"
     },
     "anchors": {
       "zh-CN": [

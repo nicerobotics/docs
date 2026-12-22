@@ -41,7 +41,7 @@ export const pocketedGears = [
 ];
 
 export const steelGears = [
-  { label: '12T', image: directory + '/gear/20dp-12t-steel-splinexs.webp' },
-  { label: '16T', image: directory + '/gear/20dp-16t-steel-hex.webp' },
-  { label: '18T', image: directory + '/gear/20dp-18t-steel-hex.webp' },
+  { label: '12T', sku: 'NICE-02-01-031', image: directory + '/gear/20dp-12t-steel-splinexs.webp' },
+  { label: '16T', sku: 'NICE-02-01-029', image: directory + '/gear/20dp-16t-steel-hex.webp' },
+  { label: '18T', sku: 'NICE-02-01-030', image: directory + '/gear/20dp-18t-steel-hex.webp' },
 ];
